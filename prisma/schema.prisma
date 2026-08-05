@@ -1,0 +1,36 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Hub {
+  id      Int      @id @default(autoincrement())
+  name    String   @unique
+  aliases String[] @default([])
+
+  legsFrom RouteLeg[] @relation("LegFrom")
+  legsTo   RouteLeg[] @relation("LegTo")
+}
+
+model RouteLeg {
+  id       Int    @id @default(autoincrement())
+  fromId   Int
+  toId     Int
+  fare     Int
+  line     String
+  status   String @default("approved") // approved | pending | rejected
+
+  from Hub @relation("LegFrom", fields: [fromId], references: [id])
+  to   Hub @relation("LegTo", fields: [toId], references: [id])
+
+  @@index([fromId])
+}
