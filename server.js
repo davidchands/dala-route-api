@@ -5,9 +5,16 @@ const prisma = require("./prisma/client");
 const { findRoutes } = require("./routing");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 app.use(cors());
+
+app.get("/", (req, res) => {
+  res.json({
+    name: "Njia Mbadala API",
+    docs: "See /api/v1/hubs and /api/v1/optimize?origin=...&destination=...",
+  });
+});
 
 // Turn "  bunju " or "BUNJU" into "Bunju" so casual input still matches our hub names.
 // This is a stand-in for real alias resolution (e.g. "Mwenge Kimara" -> "Mwenge"),
