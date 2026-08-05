@@ -1,8 +1,11 @@
 # Njia Mbadala API
 
-> **Njia mbadala** — Swahili for *"alternative route."*
+> **Njia mbadala** - Swahili for *"alternative route."*
 
-A routing API for Dar es Salaam's daladala (informal minibus) network. Give it an origin and a destination, and it returns **every plausible way to get there** — direct or via a transfer — each with a full fare breakdown, so commuters can compare options instead of guessing.
+**Live API:** https://njia-mbadala.onrender.com
+**Frontend:** https://github.com/davidchands/njia-mbadala-web
+
+A routing API for Dar es Salaam's daladala (informal minibus) network. Give it an origin and a destination, and it returns **every plausible way to get there**, direct or via a transfer, each with a full fare breakdown, so commuters can compare options instead of guessing.
 
 There is no official, structured data for daladala routes anywhere. This project is an attempt to build that data layer from the ground up: a simple graph of known bus legs, queried with a straightforward path-finding engine.
 
@@ -43,20 +46,20 @@ Get back every option, cheapest first:
 }
 ```
 
-The API deliberately does **not** pick a single "best" route for you — it hands back the full list of options (direct and multi-leg, up to 3 transfers) and lets the person choose based on fare vs. convenience.
+The API deliberately does **not** pick a single "best" route for you. It hands back the full list of options (direct and multi-leg, up to 3 transfers) and lets the person choose based on fare vs. convenience.
 
 ## Why this exists
 
-Dar es Salaam's daladala network isn't mapped by Google Maps or any other mainstream service. Commuters — especially newcomers, students, and anyone moving to a new part of the city — routinely take expensive, multi-stage routes simply because they don't know a cheaper or more direct option exists. This project aims to close that information gap with an open, queryable dataset of real routes and fares.
+Dar es Salaam's daladala network isn't mapped by Google Maps or any other mainstream service. Commuters, especially newcomers, students, and anyone moving to a new part of the city, routinely take expensive, multi-stage routes simply because they don't know a cheaper or more direct option exists. This project aims to close that information gap with an open, queryable dataset of real routes and fares.
 
 ## How the routing works
 
 - The network is modeled as a directed graph: hubs (bus stops/terminals) are nodes, and each known daladala leg is a directed edge carrying a fare.
 - Given an origin and destination, the engine performs a depth-limited traversal (capped at 3 hops) to enumerate **every** path between the two points, guarding against revisiting a hub within the same path.
 - Fares are summed per path, and all paths are returned sorted cheapest-first.
-- This is intentionally *not* a single-shortest-path (Dijkstra/A\*) search — the goal is to surface real alternatives, not to compute one "optimal" answer.
+- This is intentionally *not* a single-shortest-path (Dijkstra/A\*) search. The goal is to surface real alternatives, not to compute one "optimal" answer.
 
-See [`routing.js`](routing.js) for the full implementation — it's a single, dependency-free function that only cares about a flat list of `{ from, to, fare, line }` edges, regardless of where that data comes from.
+See [`routing.js`](routing.js) for the full implementation. It's a single, dependency-free function that only cares about a flat list of `{ from, to, fare, line }` edges, regardless of where that data comes from.
 
 ## Tech stack
 
@@ -67,17 +70,18 @@ See [`routing.js`](routing.js) for the full implementation — it's a single, de
 | Database | [PostgreSQL](https://www.postgresql.org/) (hosted free on [Neon](https://neon.tech)) |
 | ORM | [Prisma](https://www.prisma.io/) |
 | Cross-origin access | [cors](https://www.npmjs.com/package/cors) |
+| Hosting | [Render](https://render.com) |
 
 ## Project structure
 
 ```
-data/routes.js     — seed data: ~50 hand-written daladala legs across real Dar es Salaam hubs
-prisma/schema.prisma — Hub and RouteLeg models
-prisma/seed.js      — loads data/routes.js into the database
-prisma/client.js    — shared Prisma client instance (driver-adapter based)
-routing.js           — the core path-finding + fare-summing logic
-server.js             — Express app exposing the HTTP API
-test.js               — a small script that runs routing.js directly against sample queries
+data/routes.js        seed data: dummy daladala legs across real Dar es Salaam hubs
+prisma/schema.prisma   Hub and RouteLeg models
+prisma/seed.js         loads data/routes.js into the database
+prisma/client.js       shared Prisma client instance (driver-adapter based)
+routing.js              the core path-finding and fare-summing logic
+server.js                Express app exposing the HTTP API
+test.js                  a small script that runs routing.js directly against sample queries
 ```
 
 ## Getting started
@@ -85,12 +89,12 @@ test.js               — a small script that runs routing.js directly against s
 ### Prerequisites
 
 - Node.js 18+
-- A free PostgreSQL database — [Neon](https://neon.tech) or [Supabase](https://supabase.com) both work
+- A free PostgreSQL database, [Neon](https://neon.tech) or [Supabase](https://supabase.com) both work
 
 ### Setup
 
 ```bash
-git clone <this-repo-url>
+git clone https://github.com/davidchands/njia-mbadala.git
 cd njia-mbadala
 npm install
 ```
@@ -120,7 +124,7 @@ The server runs at `http://localhost:3000`.
 
 ### `GET /api/v1/hubs`
 
-Returns every known hub name — useful for populating a search UI.
+Returns every known hub name, useful for populating a search UI.
 
 ```json
 { "data": ["Bunju", "Kariakoo", "Mawasiliano", "Mwenge", "..."] }
@@ -141,16 +145,16 @@ Returns every route option between two hubs, sorted by total fare (cheapest firs
 
 ```
 Hub
- ├─ id
- ├─ name        (unique)
- └─ aliases[]   (for resolving name variants, e.g. "Mwenge Kimara" → "Mwenge")
+ - id
+ - name        (unique)
+ - aliases[]   (for resolving name variants, e.g. "Mwenge Kimara" -> "Mwenge")
 
 RouteLeg
- ├─ fromId → Hub
- ├─ toId   → Hub
- ├─ fare
- ├─ line
- └─ status  (approved | pending | rejected — for future crowdsourced moderation)
+ - fromId -> Hub
+ - toId   -> Hub
+ - fare
+ - line
+ - status  (approved | pending | rejected, for future crowdsourced moderation)
 ```
 
 Only `RouteLeg` rows with `status = "approved"` are used when computing routes.
@@ -159,15 +163,15 @@ Only `RouteLeg` rows with `status = "approved"` are used when computing routes.
 
 - [x] Core path-finding engine over a graph of known legs
 - [x] Read-only HTTP API backed by PostgreSQL
-- [ ] `POST /contribute` — crowdsourced route submission
+- [x] Deployed on Render
+- [ ] `POST /contribute`, crowdsourced route submission
 - [ ] Moderation workflow for reviewing submissions before they go live
 - [ ] Contributor authentication
 - [ ] Rate limiting on write endpoints
-- [ ] Deployment (Render/Fly.io)
 
 ## Related project
 
-[`njia-mbadala-web`](../njia-mbadala-web) — the companion frontend that consumes this API and displays route options to end users.
+[njia-mbadala-web](https://github.com/davidchands/njia-mbadala-web) (live at https://njia-mbadala-web.vercel.app) is the companion frontend that consumes this API and displays route options to end users.
 
 ## License
 
