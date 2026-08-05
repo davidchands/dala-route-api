@@ -11,7 +11,7 @@ app.use(cors());
 
 app.get("/", (req, res) => {
   res.json({
-    name: "Njia Mbadala API",
+    name: "Dala Route API",
     docs: "See /api/v1/hubs and /api/v1/optimize?origin=...&destination=...",
   });
 });
@@ -93,5 +93,5 @@ app.get("/api/v1/optimize", async (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Njia Mbadala API running at http://localhost:${PORT}`);
+  console.log(`Dala Route API running at http://localhost:${PORT}`);
 });

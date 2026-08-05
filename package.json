@@ -1,5 +1,5 @@
 {
-  "name": "njia-mbadala",
+  "name": "dala-route-api",
   "version": "1.0.0",
   "description": "Graph-based routing API for Dar es Salaam's daladala network.",
   "main": "server.js",

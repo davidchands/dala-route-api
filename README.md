@@ -1,9 +1,7 @@
-# Njia Mbadala API
-
-> **Njia mbadala** - Swahili for *"alternative route."*
+# Dala Route API
 
 **Live API:** https://njia-mbadala.onrender.com
-**Frontend:** https://github.com/davidchands/njia-mbadala-web
+**Frontend:** https://github.com/davidchands/dala-route-web
 
 A routing API for Dar es Salaam's daladala (informal minibus) network. Give it an origin and a destination, and it returns **every plausible way to get there**, direct or via a transfer, each with a full fare breakdown, so commuters can compare options instead of guessing.
 
@@ -94,8 +92,8 @@ test.js                  a small script that runs routing.js directly against sa
 ### Setup
 
 ```bash
-git clone https://github.com/davidchands/njia-mbadala.git
-cd njia-mbadala
+git clone https://github.com/davidchands/dala-route-api.git
+cd dala-route-api
 npm install
 ```
 
@@ -171,7 +169,7 @@ Only `RouteLeg` rows with `status = "approved"` are used when computing routes.
 
 ## Related project
 
-[njia-mbadala-web](https://github.com/davidchands/njia-mbadala-web) (live at https://njia-mbadala-web.vercel.app) is the companion frontend that consumes this API and displays route options to end users.
+[dala-route-web](https://github.com/davidchands/dala-route-web) (live at https://njia-mbadala-web.vercel.app) is the companion frontend that consumes this API and displays route options to end users.
 
 ## License
 
