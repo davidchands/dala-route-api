@@ -194,8 +194,12 @@ Only `RouteLeg` rows with `status = "approved"` are used when computing routes.
 - [x] Deployed on Render
 - [x] `POST /contribute` for crowdsourced route submission
 - [x] Rate limiting and basic spam protection on write endpoints
-- [ ] Admin UI for reviewing submissions (Prisma Studio works for now)
+- [x] Moderation workflow: submissions land as `pending` and are reviewed manually (via Prisma Studio or the Neon table editor) before going live
+- [ ] Real route data: the live dataset is still mostly seed/sample data, being replaced with verified routes over time
+- [ ] Hub alias resolution (the `aliases` column exists but isn't used in lookups yet)
+- [ ] Dedicated admin UI for reviewing submissions (Prisma Studio/Neon works for now)
 - [ ] Contributor authentication
+- [ ] Notifications when a new submission comes in (currently requires manually checking)
 
 ## Related project
 
