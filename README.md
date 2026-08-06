@@ -73,7 +73,7 @@ See [`routing.js`](routing.js) for the full implementation. It's a single, depen
 ## Project structure
 
 ```
-data/routes.js        seed data: dummy daladala legs across real Dar es Salaam hubs
+data/routes.js        one-time seed data (dummy legs), only used to bootstrap a fresh database
 prisma/schema.prisma   Hub and RouteLeg models
 prisma/seed.js         loads data/routes.js into the database
 prisma/client.js       shared Prisma client instance (driver-adapter based)
@@ -165,6 +165,16 @@ Only `origin`, `destination`, and `fare` are required. `fare` must be a whole nu
 | `429` | Rate limited (10 submissions per hour per IP) |
 
 Approving or rejecting a submission is currently manual: open [Prisma Studio](https://www.prisma.io/docs/orm/tools/prisma-studio) (`npx prisma studio`), find the `RouteLeg` row, and change its `status` to `"approved"` or `"rejected"`.
+
+## Contributing data
+
+**If you're looking to add or fix routes, `data/routes.js` is not the way to do it.** That file is only used once, to seed a brand-new empty database (your own local one, if you're running this project yourself). It has no connection to the live production database, and a pull request editing it would never show up on the live site.
+
+The one real path for route data, for developers and non-developers alike, is the same: **`POST /api/v1/contribute`** on the live API (https://njia-mbadala.onrender.com/api/v1/contribute), or the "Add a route" form on the [live site](https://njia-mbadala-web.vercel.app). See the [API reference](#post-apiv1contribute) above for the request format.
+
+Every submission lands as `pending` and is reviewed by hand before it affects real search results, so don't expect an instant appearance, and please submit real, verified fares rather than guesses.
+
+If you want to script bulk submissions (e.g. you've collected a spreadsheet of known routes), just loop `POST /api/v1/contribute` calls, respecting the rate limit (10 requests/hour/IP). There's no bulk-import endpoint yet.
 
 ## Data model
 
