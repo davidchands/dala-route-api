@@ -22,15 +22,19 @@ model Hub {
 }
 
 model RouteLeg {
-  id       Int    @id @default(autoincrement())
-  fromId   Int
-  toId     Int
-  fare     Int
-  line     String
-  status   String @default("approved") // approved | pending | rejected
+  id               Int      @id @default(autoincrement())
+  fromId           Int
+  toId             Int
+  fare             Int
+  line             String
+  status           String   @default("approved") // approved | pending | rejected
+  contributorName  String?
+  contributorNote  String?
+  createdAt        DateTime @default(now())
 
   from Hub @relation("LegFrom", fields: [fromId], references: [id])
   to   Hub @relation("LegTo", fields: [toId], references: [id])
 
   @@index([fromId])
+  @@index([status])
 }

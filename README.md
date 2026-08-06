@@ -139,6 +139,33 @@ Returns every route option between two hubs, sorted by total fare (cheapest firs
 | `400` | Missing `origin` or `destination` |
 | `404` | `origin` or `destination` isn't a recognized hub |
 
+### `POST /api/v1/contribute`
+
+Submits a new route leg for review. New hubs are created automatically if they don't exist yet; the submission itself is stored with `status: "pending"` and does not appear in search results until approved.
+
+Request body:
+
+```json
+{
+  "origin": "Bunju",
+  "destination": "Mwenge",
+  "fare": 800,
+  "line": "Bunju - Mwenge",
+  "contributorName": "Optional",
+  "contributorNote": "Optional"
+}
+```
+
+Only `origin`, `destination`, and `fare` are required. `fare` must be a whole number between 1 and 200,000 TZS.
+
+| Response | Meaning |
+|---|---|
+| `201` | Submission accepted, pending review |
+| `400` | Missing/invalid fields, or origin equals destination |
+| `429` | Rate limited (10 submissions per hour per IP) |
+
+Approving or rejecting a submission is currently manual: open [Prisma Studio](https://www.prisma.io/docs/orm/tools/prisma-studio) (`npx prisma studio`), find the `RouteLeg` row, and change its `status` to `"approved"` or `"rejected"`.
+
 ## Data model
 
 ```
@@ -152,7 +179,10 @@ RouteLeg
  - toId   -> Hub
  - fare
  - line
- - status  (approved | pending | rejected, for future crowdsourced moderation)
+ - status  (approved | pending | rejected)
+ - contributorName (optional)
+ - contributorNote (optional)
+ - createdAt
 ```
 
 Only `RouteLeg` rows with `status = "approved"` are used when computing routes.
@@ -162,10 +192,10 @@ Only `RouteLeg` rows with `status = "approved"` are used when computing routes.
 - [x] Core path-finding engine over a graph of known legs
 - [x] Read-only HTTP API backed by PostgreSQL
 - [x] Deployed on Render
-- [ ] `POST /contribute`, crowdsourced route submission
-- [ ] Moderation workflow for reviewing submissions before they go live
+- [x] `POST /contribute` for crowdsourced route submission
+- [x] Rate limiting and basic spam protection on write endpoints
+- [ ] Admin UI for reviewing submissions (Prisma Studio works for now)
 - [ ] Contributor authentication
-- [ ] Rate limiting on write endpoints
 
 ## Related project
 
