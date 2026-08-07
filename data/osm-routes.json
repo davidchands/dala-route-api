@@ -1,0 +1,2942 @@
+[
+  {
+    "id": 5439752,
+    "ref": "23",
+    "name": "Buguruni - Gongo la Mboto",
+    "from": "Buguruni",
+    "to": "Gongo la Mboto",
+    "via": "Nyerere Road",
+    "distanceKm": 11.9,
+    "fare": 800
+  },
+  {
+    "id": 5439829,
+    "ref": "3",
+    "name": "Banana - Kitunda",
+    "from": "Banana",
+    "to": "Kitunda",
+    "via": null,
+    "distanceKm": 4.1,
+    "fare": 700
+  },
+  {
+    "id": 5439830,
+    "ref": "4",
+    "name": "Banana - Kivule",
+    "from": "Banana",
+    "to": "Kivule",
+    "via": null,
+    "distanceKm": 14,
+    "fare": 800
+  },
+  {
+    "id": 5439831,
+    "ref": "2",
+    "name": "Banana - Kinyantira (Shule)",
+    "from": "Banana",
+    "to": "Kinyantira (Shule)",
+    "via": null,
+    "distanceKm": 6.5,
+    "fare": 700
+  },
+  {
+    "id": 5439832,
+    "ref": "1",
+    "name": "Banana - Kibeberu",
+    "from": "Banana",
+    "to": "Kibeberu",
+    "via": null,
+    "distanceKm": 6.2,
+    "fare": 700
+  },
+  {
+    "id": 5440365,
+    "ref": "7",
+    "name": "Banana - Mwanagati",
+    "from": "Banana",
+    "to": "Mwanagati",
+    "via": null,
+    "distanceKm": 6.3,
+    "fare": 700
+  },
+  {
+    "id": 5440366,
+    "ref": "6",
+    "name": "Banana - Magole",
+    "from": "Banana",
+    "to": "Magole",
+    "via": null,
+    "distanceKm": 11.3,
+    "fare": 800
+  },
+  {
+    "id": 5440367,
+    "ref": "8",
+    "name": "Banana/Mombasa - Kwa Moshi",
+    "from": "Banana/Mombasa",
+    "to": "Kwa Moshi",
+    "via": null,
+    "distanceKm": 3.3,
+    "fare": 700
+  },
+  {
+    "id": 5440368,
+    "ref": "5",
+    "name": "Banana - Machimbo",
+    "from": "Banana",
+    "to": "Machimbo",
+    "via": null,
+    "distanceKm": 4.9,
+    "fare": 700
+  },
+  {
+    "id": 5440576,
+    "ref": "17",
+    "name": "Ubungo - Buguruni",
+    "from": "Ubungo",
+    "to": "Buguruni",
+    "via": null,
+    "distanceKm": 8.8,
+    "fare": 700
+  },
+  {
+    "id": 5440610,
+    "ref": "45",
+    "name": "Kigamboni - Vijibweni",
+    "from": "Kigamboni",
+    "to": "Vijibweni",
+    "via": null,
+    "distanceKm": 6.3,
+    "fare": 700
+  },
+  {
+    "id": 5440611,
+    "ref": null,
+    "name": "Kigambioni-Pembamnazi/Buyuni",
+    "from": "Kigamboni",
+    "to": "Pemba Mnazi/Buyuni",
+    "via": "Kimbiji",
+    "distanceKm": 10.8,
+    "fare": 800
+  },
+  {
+    "id": 5440664,
+    "ref": "75",
+    "name": "Ubungo - Masaki",
+    "from": "Ubungo",
+    "to": "Masaki",
+    "via": "Tandale Uzuri",
+    "distanceKm": 15.4,
+    "fare": 900
+  },
+  {
+    "id": 5440708,
+    "ref": "38",
+    "name": "Kigamboni - Kibada",
+    "from": "Kigamboni",
+    "to": "Kibada",
+    "via": null,
+    "distanceKm": 12.5,
+    "fare": 800
+  },
+  {
+    "id": 5440733,
+    "ref": "42",
+    "name": "Kigamboni - Kongowe",
+    "from": "Kigamboni",
+    "to": "Kongowe",
+    "via": null,
+    "distanceKm": 25.1,
+    "fare": 1200
+  },
+  {
+    "id": 5440758,
+    "ref": "165",
+    "name": "Stesheni - Temeke",
+    "from": "Stesheni",
+    "to": "Temeke mwisho",
+    "via": null,
+    "distanceKm": 7.5,
+    "fare": 700
+  },
+  {
+    "id": 5440765,
+    "ref": "47",
+    "name": "Kimara Mwisho - Bonyokwa",
+    "from": "Kimara Mwisho",
+    "to": "Bonyokwa",
+    "via": null,
+    "distanceKm": 3.9,
+    "fare": 700
+  },
+  {
+    "id": 5440785,
+    "ref": "98",
+    "name": "Mbezi Luis - Kivukoni/Posta",
+    "from": "Mbezi Luis",
+    "to": "Posta",
+    "via": null,
+    "distanceKm": 15.6,
+    "fare": 900
+  },
+  {
+    "id": 5440786,
+    "ref": null,
+    "name": null,
+    "from": "mbezi luis",
+    "to": "posta",
+    "via": "morogoro road",
+    "distanceKm": 2.6,
+    "fare": 700
+  },
+  {
+    "id": 5440787,
+    "ref": null,
+    "name": null,
+    "from": "mbezi luis",
+    "to": "posta",
+    "via": "morogoro road",
+    "distanceKm": 13,
+    "fare": 800
+  },
+  {
+    "id": 5440823,
+    "ref": "104",
+    "name": "Mbezi Luis - Muhimbili",
+    "from": "Mbezi Luis",
+    "to": "Muhimbili",
+    "via": "morogoro road",
+    "distanceKm": 14.5,
+    "fare": 800
+  },
+  {
+    "id": 5440859,
+    "ref": "140",
+    "name": "Tabata Segerea - Kinyerezi",
+    "from": "Tabata Segerea",
+    "to": "Kinyerezi",
+    "via": null,
+    "distanceKm": 4.3,
+    "fare": 700
+  },
+  {
+    "id": 5440865,
+    "ref": "96",
+    "name": "Mbezi Luis - Kariakoo",
+    "from": "Mbezi Luis",
+    "to": "Kariakoo",
+    "via": "Morogoro road",
+    "distanceKm": 14.2,
+    "fare": 800
+  },
+  {
+    "id": 5440913,
+    "ref": "94",
+    "name": "Mbezi Luis - Buguruni (via Morogoro/Mandela Rd)",
+    "from": "Mbezi Luis",
+    "to": "Buguruni",
+    "via": "Morogoro/Mandela road",
+    "distanceKm": 12.9,
+    "fare": 800
+  },
+  {
+    "id": 5440944,
+    "ref": "147",
+    "name": "Majumba Sita - Tabata Segerea",
+    "from": "Majumba sita",
+    "to": "Tabata Segerea",
+    "via": null,
+    "distanceKm": 5.7,
+    "fare": 700
+  },
+  {
+    "id": 5440954,
+    "ref": "52",
+    "name": "Mwenge/Makumbusho - Kimara Mwisho",
+    "from": "Makumbusho",
+    "to": "Kimara Mwisho",
+    "via": null,
+    "distanceKm": 7.1,
+    "fare": 700
+  },
+  {
+    "id": 5440967,
+    "ref": "163",
+    "name": "Temeke - Nzasa",
+    "from": "Temeke",
+    "to": "Nzasa",
+    "via": null,
+    "distanceKm": 7.8,
+    "fare": 700
+  },
+  {
+    "id": 5440995,
+    "ref": "74",
+    "name": "Kariakoo - Masaki",
+    "from": "Kariakoo",
+    "to": "Masaki",
+    "via": "AH.Mwinyi Road",
+    "distanceKm": 11.1,
+    "fare": 800
+  },
+  {
+    "id": 5441007,
+    "ref": null,
+    "name": null,
+    "from": "Mawasiliano",
+    "to": "Barakuda",
+    "via": null,
+    "distanceKm": 10.1,
+    "fare": 800
+  },
+  {
+    "id": 5441054,
+    "ref": "51",
+    "name": "Kimara Mwisho - Muhimbili",
+    "from": "Muhimbili",
+    "to": "Kimara Mwisho",
+    "via": "Morogoro Road",
+    "distanceKm": 14.5,
+    "fare": 800
+  },
+  {
+    "id": 5441055,
+    "ref": "13",
+    "name": "Buguruni - Masaki",
+    "from": "Buguruni",
+    "to": "Masaki",
+    "via": null,
+    "distanceKm": 15,
+    "fare": 800
+  },
+  {
+    "id": 5441065,
+    "ref": "78",
+    "name": "Kawe - Mbagala Rangi 3",
+    "from": "Kawe",
+    "to": "Mbagala rangi 3",
+    "via": null,
+    "distanceKm": 26,
+    "fare": 1200
+  },
+  {
+    "id": 5441085,
+    "ref": "139",
+    "name": "Tabata Segerea - Bonyokwa",
+    "from": "Tabata Segerea",
+    "to": "Bonyokwa",
+    "via": null,
+    "distanceKm": 0.4,
+    "fare": 700
+  },
+  {
+    "id": 5452136,
+    "ref": "12",
+    "name": "Makumbusho - Buguruni",
+    "from": "Makumbusho",
+    "to": "Buguruni",
+    "via": null,
+    "distanceKm": 10.7,
+    "fare": 800
+  },
+  {
+    "id": 5452167,
+    "ref": "70",
+    "name": "Makumbusho (via Ali hassan mwinyi) - Posta",
+    "from": "Makumbusho",
+    "to": "Posta",
+    "via": null,
+    "distanceKm": 7.2,
+    "fare": 700
+  },
+  {
+    "id": 5456481,
+    "ref": null,
+    "name": "Mawasiliano-Makumbusho",
+    "from": "Mawasiliano",
+    "to": "Makumbusho",
+    "via": "Sam Nujoma/New Bagamoyo road",
+    "distanceKm": 7.1,
+    "fare": 700
+  },
+  {
+    "id": 5456483,
+    "ref": "69",
+    "name": "Muhimbili - Makumbusho (via Kawawa Rd)",
+    "from": "Makumbusho",
+    "to": "Muhimbili",
+    "via": "Kawawa Road",
+    "distanceKm": 8.2,
+    "fare": 700
+  },
+  {
+    "id": 5456566,
+    "ref": "125",
+    "name": "Stesheni - Mbagala Rangi 3",
+    "from": "Stesheni",
+    "to": "Mbagala rangi 3",
+    "via": "Kilwa Road",
+    "distanceKm": 13,
+    "fare": 800
+  },
+  {
+    "id": 5456567,
+    "ref": "158",
+    "name": "Temeke - Makumbusho",
+    "from": "Temeke",
+    "to": "Makumbusho",
+    "via": null,
+    "distanceKm": 17.8,
+    "fare": 900
+  },
+  {
+    "id": 5456587,
+    "ref": "73",
+    "name": "Buguruni - Manzese",
+    "from": "Buguruni",
+    "to": "Mburahati/Manzese",
+    "via": "Kawawa Road",
+    "distanceKm": 7.8,
+    "fare": 700
+  },
+  {
+    "id": 5456588,
+    "ref": null,
+    "name": "Buguruni-Manzese",
+    "from": "Buguruni-Rosana",
+    "to": "Mburahati/Manzese",
+    "via": "kawawa Road",
+    "distanceKm": 3.9,
+    "fare": 700
+  },
+  {
+    "id": 5456642,
+    "ref": "151",
+    "name": "Tegeta - Posta (via A.H. Mwinyi Rd)",
+    "from": "Tegeta",
+    "to": "Posta",
+    "via": "Bagamoyo Road",
+    "distanceKm": 23.5,
+    "fare": 1000
+  },
+  {
+    "id": 5456644,
+    "ref": "63",
+    "name": "Machimbo - Kariakoo",
+    "from": "Machimbo",
+    "to": "Kariakoo",
+    "via": "Uhuru road",
+    "distanceKm": 11.4,
+    "fare": 800
+  },
+  {
+    "id": 5456659,
+    "ref": "45",
+    "name": "Vijibweni - Kigamboni",
+    "from": "Vijibweni",
+    "to": "Kigamboni",
+    "via": null,
+    "distanceKm": 6.3,
+    "fare": 700
+  },
+  {
+    "id": 5456665,
+    "ref": "131",
+    "name": "Tabata Kimanga - Kivukoni/Mnazi Mmoja",
+    "from": "Tabata Kimanga",
+    "to": "Kivukoni/Mnazi Mmoja",
+    "via": "Mnazi Mmoja",
+    "distanceKm": 15.4,
+    "fare": 900
+  },
+  {
+    "id": 5456666,
+    "ref": "133",
+    "name": "Tabata Kimanga - Mnazi Mmoja",
+    "from": "Tabata Kimanga",
+    "to": "Mnazi Mmoja",
+    "via": "Buguruni",
+    "distanceKm": 11.4,
+    "fare": 800
+  },
+  {
+    "id": 5456668,
+    "ref": "53",
+    "name": "Kimara Mwisho - Posta",
+    "from": "Kimara Mwisho",
+    "to": "Posta",
+    "via": "Morogoro Road",
+    "distanceKm": 15.6,
+    "fare": 900
+  },
+  {
+    "id": 5456693,
+    "ref": "141",
+    "name": "Tabata Segerea - Mnazi Mmoja",
+    "from": "Tabata Segerea",
+    "to": "Mnazi Mmoja",
+    "via": null,
+    "distanceKm": 13.7,
+    "fare": 800
+  },
+  {
+    "id": 5456708,
+    "ref": "64",
+    "name": "Ubungo - Machimbo",
+    "from": "Ubungo",
+    "to": "Machimbo",
+    "via": "Mandela Road",
+    "distanceKm": 15.8,
+    "fare": 900
+  },
+  {
+    "id": 5456738,
+    "ref": "145",
+    "name": "Temeke/Tandika - Tabata Segerea",
+    "from": "Temeke/Tandika",
+    "to": "Tabata Segerea",
+    "via": "Buguruni",
+    "distanceKm": 13.3,
+    "fare": 800
+  },
+  {
+    "id": 5490962,
+    "ref": "181",
+    "name": "Muhimbili - Ubungo/Mawasiliano",
+    "from": "Muhimbili",
+    "to": "Ubungo/Mawasiliano",
+    "via": null,
+    "distanceKm": 10.7,
+    "fare": 800
+  },
+  {
+    "id": 5491021,
+    "ref": "181",
+    "name": "Ubungo/Mawasiliano - Muhimbili",
+    "from": "Ubungo/Mawasiliano",
+    "to": "Muhimbili",
+    "via": null,
+    "distanceKm": 17.1,
+    "fare": 900
+  },
+  {
+    "id": 5503343,
+    "ref": "10",
+    "name": "Buguruni - Kivukoni/Mnazi Mmoja",
+    "from": "Buguruni",
+    "to": "Kivukoni/Mnazi Mmoja",
+    "via": null,
+    "distanceKm": 8.4,
+    "fare": 700
+  },
+  {
+    "id": 5505366,
+    "ref": "184",
+    "name": "Mnazi Mmoja - Ukonga Madafu",
+    "from": "Mnazi Mmoja",
+    "to": "Ukonga Madafu",
+    "via": null,
+    "distanceKm": 13.6,
+    "fare": 800
+  },
+  {
+    "id": 5505399,
+    "ref": "184",
+    "name": "Ukonga Madafu - Mnazi Mmoja",
+    "from": "Ukonga Madafu",
+    "to": "Mnazi Mmoja",
+    "via": null,
+    "distanceKm": 13.2,
+    "fare": 800
+  },
+  {
+    "id": 5505422,
+    "ref": "65",
+    "name": "Kariakoo - Makumbusho",
+    "from": "Kariakoo",
+    "to": "Makumbusho",
+    "via": null,
+    "distanceKm": 9,
+    "fare": 700
+  },
+  {
+    "id": 5505561,
+    "ref": "1",
+    "name": "Kibeberu - Banana",
+    "from": "Kibeberu",
+    "to": "Banana",
+    "via": null,
+    "distanceKm": 6.2,
+    "fare": 700
+  },
+  {
+    "id": 5505578,
+    "ref": "10",
+    "name": "Kivukoni/Mnazi Mmoja - Buguruni",
+    "from": "Buguruni",
+    "to": "Kivukoni/Mnazi Mmoja",
+    "via": null,
+    "distanceKm": 6.3,
+    "fare": 700
+  },
+  {
+    "id": 5505630,
+    "ref": "186",
+    "name": "Ukonga Madafu - Shule Ya Uhuru",
+    "from": "Ukonga Madafu",
+    "to": "Shule Ya Uhuru",
+    "via": null,
+    "distanceKm": 15.3,
+    "fare": 900
+  },
+  {
+    "id": 5505649,
+    "ref": "186",
+    "name": "Shule Ya Uhuru - Ukonga Madafu",
+    "from": "Shule Ya Uhuru",
+    "to": "Ukonga Madafu",
+    "via": null,
+    "distanceKm": 15.1,
+    "fare": 900
+  },
+  {
+    "id": 5505752,
+    "ref": "5",
+    "name": "Machimbo - Banana",
+    "from": "Machimbo",
+    "to": "Banana",
+    "via": null,
+    "distanceKm": 4.9,
+    "fare": 700
+  },
+  {
+    "id": 5506442,
+    "ref": "12",
+    "name": "Buguruni - Makumbusho",
+    "from": "Buguruni",
+    "to": "Makumbusho",
+    "via": null,
+    "distanceKm": 10.9,
+    "fare": 800
+  },
+  {
+    "id": 5507104,
+    "ref": "65",
+    "name": "Makumbusho - Kariakoo",
+    "from": "Makumbusho",
+    "to": "Kariakoo",
+    "via": null,
+    "distanceKm": 9.7,
+    "fare": 700
+  },
+  {
+    "id": 5507129,
+    "ref": "13",
+    "name": "Masaki - Buguruni",
+    "from": "Masaki",
+    "to": "Buguruni",
+    "via": null,
+    "distanceKm": 14.7,
+    "fare": 800
+  },
+  {
+    "id": 5507146,
+    "ref": "52",
+    "name": "Kimara Mwisho - Mwenge/Makumbusho",
+    "from": "Kimara Mwisho",
+    "to": "Mwenge/Makumbusho",
+    "via": null,
+    "distanceKm": 6.8,
+    "fare": 700
+  },
+  {
+    "id": 5507157,
+    "ref": "44",
+    "name": "Ungindoni - Kigamboni",
+    "from": "Ungindoni",
+    "to": "Kigamboni",
+    "via": null,
+    "distanceKm": 9.4,
+    "fare": 700
+  },
+  {
+    "id": 5507165,
+    "ref": "44",
+    "name": "Kigamboni - Ungindoni",
+    "from": "Kigamboni",
+    "to": "Ungindoni",
+    "via": null,
+    "distanceKm": 9.4,
+    "fare": 700
+  },
+  {
+    "id": 5507189,
+    "ref": "70",
+    "name": "Posta (via Ali hassan mwinyi) - Makumbusho",
+    "from": "Posta",
+    "to": "Makumbusho",
+    "via": null,
+    "distanceKm": 7.2,
+    "fare": 700
+  },
+  {
+    "id": 5507201,
+    "ref": "49",
+    "name": "Kariakoo - Kimara Mwisho",
+    "from": "Kariakoo",
+    "to": "Kimara Mwisho",
+    "via": null,
+    "distanceKm": 8.9,
+    "fare": 700
+  },
+  {
+    "id": 5507204,
+    "ref": "14",
+    "name": "Buguruni - Mbagala Rangi 3",
+    "from": "Buguruni",
+    "to": "Mbagala Rangi 3",
+    "via": null,
+    "distanceKm": 12.9,
+    "fare": 800
+  },
+  {
+    "id": 5507205,
+    "ref": "88",
+    "name": "Mbagala Rangi 3 - Ubungo",
+    "from": "Mbagala Rangi 3",
+    "to": "Ubungo",
+    "via": null,
+    "distanceKm": 20.9,
+    "fare": 1000
+  },
+  {
+    "id": 5507227,
+    "ref": "49",
+    "name": "Kimara Mwisho - Kariakoo",
+    "from": "Kimara Mwisho",
+    "to": "Kariakoo",
+    "via": null,
+    "distanceKm": 14.9,
+    "fare": 800
+  },
+  {
+    "id": 5507378,
+    "ref": "15",
+    "name": "Buguruni - Muhimbili",
+    "from": "Buguruni",
+    "to": "Muhimbili",
+    "via": null,
+    "distanceKm": 6.2,
+    "fare": 700
+  },
+  {
+    "id": 5507379,
+    "ref": "15",
+    "name": "Muhimbili - Buguruni",
+    "from": "Muhimbili",
+    "to": "Buguruni",
+    "via": null,
+    "distanceKm": 6.2,
+    "fare": 700
+  },
+  {
+    "id": 5507397,
+    "ref": "22",
+    "name": "Gongo la Mboto - Mtoni Mtongani",
+    "from": "Gongo la Mboto",
+    "to": "Mtoni Mtongani",
+    "via": null,
+    "distanceKm": 17.4,
+    "fare": 900
+  },
+  {
+    "id": 5507398,
+    "ref": "22",
+    "name": "Mtoni Mtongani - Gongo la Mboto",
+    "from": "Mtoni Mtongani",
+    "to": "Gongo la Mboto",
+    "via": null,
+    "distanceKm": 17.3,
+    "fare": 900
+  },
+  {
+    "id": 5507749,
+    "ref": "17",
+    "name": "Buguruni - Ubungo",
+    "from": "Buguruni",
+    "to": "Ubungo",
+    "via": null,
+    "distanceKm": 8.9,
+    "fare": 700
+  },
+  {
+    "id": 5507772,
+    "ref": "63",
+    "name": "Kariakoo - Machimbo",
+    "from": "Kariakoo",
+    "to": "Machimbo",
+    "via": null,
+    "distanceKm": 11.4,
+    "fare": 800
+  },
+  {
+    "id": 5507815,
+    "ref": "20",
+    "name": "Makumbusho - Bunju",
+    "from": "Makumbusho",
+    "to": "Bunju",
+    "via": null,
+    "distanceKm": 22.3,
+    "fare": 1000
+  },
+  {
+    "id": 5507833,
+    "ref": "21",
+    "name": "Buguruni - Chanika",
+    "from": "Buguruni",
+    "to": "Chanika",
+    "via": null,
+    "distanceKm": 30,
+    "fare": 1200
+  },
+  {
+    "id": 5507834,
+    "ref": "21",
+    "name": "Chanika - Buguruni",
+    "from": "Chanika",
+    "to": "Buguruni",
+    "via": null,
+    "distanceKm": 29.1,
+    "fare": 1200
+  },
+  {
+    "id": 5507967,
+    "ref": "87",
+    "name": "Mbagala Rangi 3 - Temeke",
+    "from": "Mbagala Rangi 3",
+    "to": "Temeke",
+    "via": null,
+    "distanceKm": 8,
+    "fare": 700
+  },
+  {
+    "id": 5507968,
+    "ref": "87",
+    "name": "Temeke - Mbagala Rangi 3",
+    "from": "Temeke",
+    "to": "Mbagala Rangi 3",
+    "via": null,
+    "distanceKm": 8,
+    "fare": 700
+  },
+  {
+    "id": 5507977,
+    "ref": "64",
+    "name": "Machimbo - Ubungo",
+    "from": "Machimbo",
+    "to": "Ubungo",
+    "via": null,
+    "distanceKm": 15.8,
+    "fare": 900
+  },
+  {
+    "id": 5507998,
+    "ref": "25",
+    "name": "Chanika - Gongo la Mboto",
+    "from": "Chanika",
+    "to": "Gongo la Mboto",
+    "via": null,
+    "distanceKm": 17.3,
+    "fare": 900
+  },
+  {
+    "id": 5507999,
+    "ref": "25",
+    "name": "Gongo la Mboto - Chanika",
+    "from": "Gongo la Mboto",
+    "to": "Chanika",
+    "via": null,
+    "distanceKm": 17.3,
+    "fare": 900
+  },
+  {
+    "id": 5508017,
+    "ref": "88",
+    "name": "Ubungo - Mbagala Rangi 3",
+    "from": "Ubungo",
+    "to": "Mbagala Rangi 3",
+    "via": null,
+    "distanceKm": 20.9,
+    "fare": 1000
+  },
+  {
+    "id": 5508049,
+    "ref": "14",
+    "name": "Mbagala Rangi 3 - Buguruni",
+    "from": "Mbagala Rangi 3",
+    "to": "Buguruni",
+    "via": null,
+    "distanceKm": 12.8,
+    "fare": 800
+  },
+  {
+    "id": 5509167,
+    "ref": "33",
+    "name": "Ubungo - Gongo la Mboto",
+    "from": "Ubungo",
+    "to": "Gongo la Mboto",
+    "via": null,
+    "distanceKm": 19.9,
+    "fare": 900
+  },
+  {
+    "id": 5509513,
+    "ref": "33",
+    "name": "Gongo la Mboto - Ubungo",
+    "from": "Gongo la Mboto",
+    "to": "Ubungo",
+    "via": null,
+    "distanceKm": 19.8,
+    "fare": 900
+  },
+  {
+    "id": 5509527,
+    "ref": "38",
+    "name": "Kibada - Kigamboni",
+    "from": "Kibada",
+    "to": "Kigamboni",
+    "via": null,
+    "distanceKm": 12.5,
+    "fare": 800
+  },
+  {
+    "id": 5509581,
+    "ref": "6",
+    "name": "Magole - Banana",
+    "from": "Magole",
+    "to": "Banana",
+    "via": null,
+    "distanceKm": 10.9,
+    "fare": 800
+  },
+  {
+    "id": 5509583,
+    "ref": "47",
+    "name": "Bonyokwa - Kimara Mwisho",
+    "from": "Bonyokwa",
+    "to": "Kimara Mwisho",
+    "via": null,
+    "distanceKm": 3.9,
+    "fare": 700
+  },
+  {
+    "id": 5509639,
+    "ref": "53",
+    "name": "Posta - Kimara Mwisho",
+    "from": "Posta",
+    "to": "Kimara Mwisho",
+    "via": null,
+    "distanceKm": 10.2,
+    "fare": 800
+  },
+  {
+    "id": 5509682,
+    "ref": "8",
+    "name": "Kwa Moshi - Banana/Mombasa",
+    "from": "Kwa Moshi",
+    "to": "Banana/Mombasa",
+    "via": null,
+    "distanceKm": 3.3,
+    "fare": 700
+  },
+  {
+    "id": 5509731,
+    "ref": "69",
+    "name": "Makumbusho - Muhimbili (via Kawawa Rd)",
+    "from": "Makumbusho",
+    "to": "Muhimbili",
+    "via": "Kawawa Rd",
+    "distanceKm": 8.1,
+    "fare": 700
+  },
+  {
+    "id": 5509771,
+    "ref": "177",
+    "name": "Ubungo - Tegeta",
+    "from": "Ubungo",
+    "to": "Tegeta",
+    "via": null,
+    "distanceKm": 17.4,
+    "fare": 900
+  },
+  {
+    "id": 5509801,
+    "ref": "152",
+    "name": "Tegeta - Ununio",
+    "from": "Tegeta",
+    "to": "Ununio",
+    "via": null,
+    "distanceKm": 17.7,
+    "fare": 900
+  },
+  {
+    "id": 5509812,
+    "ref": "152",
+    "name": "Ununio - Tegeta",
+    "from": "Ununio",
+    "to": "Tegeta",
+    "via": null,
+    "distanceKm": 17.7,
+    "fare": 900
+  },
+  {
+    "id": 5509832,
+    "ref": "7",
+    "name": "Mwangati - Banana",
+    "from": "Mwanagati",
+    "to": "Banana",
+    "via": null,
+    "distanceKm": 6.3,
+    "fare": 700
+  },
+  {
+    "id": 5509835,
+    "ref": "93",
+    "name": "Mbande - Mtoni Mtongani",
+    "from": "Mbande",
+    "to": "Mtoni Mtongani",
+    "via": null,
+    "distanceKm": 15.4,
+    "fare": 900
+  },
+  {
+    "id": 5509836,
+    "ref": "93",
+    "name": "Mtoni Mtongani - Mbande",
+    "from": "Mtoni Mtongani",
+    "to": "Mbande",
+    "via": null,
+    "distanceKm": 15.5,
+    "fare": 900
+  },
+  {
+    "id": 5509838,
+    "ref": "174",
+    "name": "Ubungo - Makumbusho",
+    "from": "Ubungo",
+    "to": "Makumbusho",
+    "via": null,
+    "distanceKm": 7,
+    "fare": 700
+  },
+  {
+    "id": 5509845,
+    "ref": "174",
+    "name": "Makumbusho - Ubungo",
+    "from": "Makumbusho",
+    "to": "Ubungo",
+    "via": null,
+    "distanceKm": 6.8,
+    "fare": 700
+  },
+  {
+    "id": 5509847,
+    "ref": "28",
+    "name": "Gongo la Mboto - Mbagala Rangi 3",
+    "from": "Gongo la Mboto",
+    "to": "Mbagala Rangi 3",
+    "via": null,
+    "distanceKm": 22.6,
+    "fare": 1000
+  },
+  {
+    "id": 5509865,
+    "ref": "26",
+    "name": "Gongo la Mboto - Kariakoo",
+    "from": "Gongo la Mboto",
+    "to": "Kariakoo",
+    "via": null,
+    "distanceKm": 15.8,
+    "fare": 900
+  },
+  {
+    "id": 5509866,
+    "ref": "26",
+    "name": "Kariakoo - Gongo la Mboto",
+    "from": "Kariakoo",
+    "to": "Gongo la Mboto",
+    "via": null,
+    "distanceKm": 15.9,
+    "fare": 900
+  },
+  {
+    "id": 5509886,
+    "ref": "28",
+    "name": "Mbagala Rangi 3 - Gongo la Mboto",
+    "from": "Mbagala Rangi 3",
+    "to": "Gongo la Mboto",
+    "via": null,
+    "distanceKm": 22.5,
+    "fare": 1000
+  },
+  {
+    "id": 5509896,
+    "ref": "149",
+    "name": "Tegeta - Madale",
+    "from": "Tegeta",
+    "to": "Madale",
+    "via": null,
+    "distanceKm": 13,
+    "fare": 800
+  },
+  {
+    "id": 5509979,
+    "ref": "27",
+    "name": "Gongo la Mboto - Kivukoni/Mnazi Mmoja",
+    "from": "Gongo la Mboto",
+    "to": "Kivukoni/Mnazi Mmoja",
+    "via": null,
+    "distanceKm": 19,
+    "fare": 900
+  },
+  {
+    "id": 5509980,
+    "ref": "27",
+    "name": "Kivukoni/Mnazi Mmoja - Gongo la Mboto",
+    "from": "Kivukoni/Mnazi Mmoja",
+    "to": "Gongo la Mboto",
+    "via": null,
+    "distanceKm": 19.6,
+    "fare": 900
+  },
+  {
+    "id": 5510012,
+    "ref": "153",
+    "name": "Mwenge/Makumbusho - Tegeta Nyuki",
+    "from": "Mwenge /Makumbusho",
+    "to": "Tegeta Nyuki",
+    "via": null,
+    "distanceKm": 16.1,
+    "fare": 900
+  },
+  {
+    "id": 5510013,
+    "ref": "153",
+    "name": "Tegeta Nyuki - Mwenge/Makumbusho",
+    "from": "Tegeta Nyuki",
+    "to": "Posta",
+    "via": null,
+    "distanceKm": 16.1,
+    "fare": 900
+  },
+  {
+    "id": 5510176,
+    "ref": "29",
+    "name": "Gongo la Mboto - Mbezi",
+    "from": "Gongo la Mboto",
+    "to": "Mbezi",
+    "via": null,
+    "distanceKm": 24,
+    "fare": 1000
+  },
+  {
+    "id": 5510177,
+    "ref": "29",
+    "name": "Mbezi - Gongo la Mboto",
+    "from": "Mbezi",
+    "to": "Gongo la Mboto",
+    "via": null,
+    "distanceKm": 24.2,
+    "fare": 1000
+  },
+  {
+    "id": 5510963,
+    "ref": "195",
+    "name": "Yombo Vituka - Ubungo",
+    "from": "Yombo Vituka",
+    "to": "Ubungo",
+    "via": null,
+    "distanceKm": 15.6,
+    "fare": 900
+  },
+  {
+    "id": 5510969,
+    "ref": "146",
+    "name": "Tabata Segerea - Ubungo",
+    "from": "Tabata Segerea",
+    "to": "Ubungo",
+    "via": null,
+    "distanceKm": 13.3,
+    "fare": 800
+  },
+  {
+    "id": 5510974,
+    "ref": "146",
+    "name": "Ubungo - Tabata Segerea",
+    "from": "Ubungo",
+    "to": "Tabata Segerea",
+    "via": null,
+    "distanceKm": 13.2,
+    "fare": 800
+  },
+  {
+    "id": 5511007,
+    "ref": "107",
+    "name": "Mtoni Mtongani - Mwenge (via Kawawa Rd)",
+    "from": "Mtoni Mtongani",
+    "to": "Mwenge",
+    "via": "Kawawa Rd",
+    "distanceKm": 14.7,
+    "fare": 800
+  },
+  {
+    "id": 5511037,
+    "ref": "107",
+    "name": "Mwenge - Mtoni Mtongani (via Kawawa Rd)",
+    "from": "Mwenge",
+    "to": "Mtoni Mtongani",
+    "via": "Kawawa Rd",
+    "distanceKm": 14.7,
+    "fare": 800
+  },
+  {
+    "id": 5511126,
+    "ref": "72",
+    "name": "Ununio - Makumbusho",
+    "from": "Ununio",
+    "to": "Makumbusho",
+    "via": null,
+    "distanceKm": 19.6,
+    "fare": 900
+  },
+  {
+    "id": 5511323,
+    "ref": "75",
+    "name": "Masaki - Ubungo",
+    "from": "Masaki",
+    "to": "Ubungo",
+    "via": null,
+    "distanceKm": 15.4,
+    "fare": 900
+  },
+  {
+    "id": 5511359,
+    "ref": "35",
+    "name": "Kawe - Ubungo",
+    "from": "Kawe",
+    "to": "Ubungo",
+    "via": null,
+    "distanceKm": 8.9,
+    "fare": 700
+  },
+  {
+    "id": 5511360,
+    "ref": "35",
+    "name": "Ubungo - Kawe",
+    "from": "Ubungo",
+    "to": "Kawe",
+    "via": null,
+    "distanceKm": 8.9,
+    "fare": 700
+  },
+  {
+    "id": 5511544,
+    "ref": "131",
+    "name": "Kivukoni/Mnazi Mmoja - Tabata Kimanga",
+    "from": "Kivukoni/Mnazi Mmoja",
+    "to": "Tabata Kimanga",
+    "via": null,
+    "distanceKm": 17.7,
+    "fare": 900
+  },
+  {
+    "id": 5511614,
+    "ref": "39",
+    "name": "Kibugumo - Kigamboni",
+    "from": "Kibugumo",
+    "to": "Kigamboni",
+    "via": null,
+    "distanceKm": 9.2,
+    "fare": 700
+  },
+  {
+    "id": 5511615,
+    "ref": "39",
+    "name": "Kigamboni - Kibugumo",
+    "from": "Kigamboni",
+    "to": "Kibugumo",
+    "via": null,
+    "distanceKm": 9.2,
+    "fare": 700
+  },
+  {
+    "id": 5511730,
+    "ref": "100",
+    "name": "Mbezi Luis - Makumbusho",
+    "from": "Mbezi Luis",
+    "to": "Makumbusho",
+    "via": null,
+    "distanceKm": 12.5,
+    "fare": 800
+  },
+  {
+    "id": 5511767,
+    "ref": "100",
+    "name": "Makumbusho - Mbezi Luis",
+    "from": "Makumbusho",
+    "to": "Mbezi Luis",
+    "via": null,
+    "distanceKm": 12.5,
+    "fare": 800
+  },
+  {
+    "id": 5511838,
+    "ref": "84",
+    "name": "Mvuti - Mbagala Rangi 3",
+    "from": "Mvuti",
+    "to": "Mbagala Rangi 3",
+    "via": null,
+    "distanceKm": 28.1,
+    "fare": 1200
+  },
+  {
+    "id": 5511846,
+    "ref": "84",
+    "name": "Mbagala Rangi 3 - Mvuti",
+    "from": "Mbagala Rangi 3",
+    "to": "Mvuti",
+    "via": null,
+    "distanceKm": 29.8,
+    "fare": 1200
+  },
+  {
+    "id": 5511871,
+    "ref": "95",
+    "name": "Mbezi Luis - Goba",
+    "from": "Mbezi Luis",
+    "to": "Goba",
+    "via": null,
+    "distanceKm": 12.3,
+    "fare": 800
+  },
+  {
+    "id": 5511876,
+    "ref": "95",
+    "name": "Goba - Mbezi Luis",
+    "from": "Goba",
+    "to": "Mbezi Luis",
+    "via": null,
+    "distanceKm": 12.3,
+    "fare": 800
+  },
+  {
+    "id": 5511882,
+    "ref": "108",
+    "name": "Muhimbili - Mwenge/Makumbusho",
+    "from": "Muhimbili",
+    "to": "Mwenge/Makumbusho",
+    "via": null,
+    "distanceKm": 12.9,
+    "fare": 800
+  },
+  {
+    "id": 5511907,
+    "ref": "108",
+    "name": "Mwenge/Makumbusho - Muhimbili",
+    "from": "Mwenge/Makumbusho",
+    "to": "Muhimbili",
+    "via": null,
+    "distanceKm": 12.8,
+    "fare": 800
+  },
+  {
+    "id": 5513119,
+    "ref": "158",
+    "name": "Makumbusho - Temeke",
+    "from": "Makumbusho",
+    "to": "Temeke",
+    "via": null,
+    "distanceKm": 17.6,
+    "fare": 900
+  },
+  {
+    "id": 5513160,
+    "ref": "160",
+    "name": "Mtoni Kijichi - Temeke",
+    "from": "Mtoni Kijichi",
+    "to": "Temeke",
+    "via": null,
+    "distanceKm": 4.9,
+    "fare": 700
+  },
+  {
+    "id": 5513161,
+    "ref": "160",
+    "name": "Temeke - Mtoni Kijichi",
+    "from": "Temeke",
+    "to": "Mtoni Kijichi",
+    "via": null,
+    "distanceKm": 4.8,
+    "fare": 700
+  },
+  {
+    "id": 5513329,
+    "ref": "23",
+    "name": "Gongo la Mboto - Buguruni",
+    "from": "Gongo la Mboto",
+    "to": "Buguruni",
+    "via": null,
+    "distanceKm": 11.8,
+    "fare": 800
+  },
+  {
+    "id": 5513362,
+    "ref": "66",
+    "name": "Kivukoni/Posta - Makumbusho (via Mwanyamala)",
+    "from": "Kivukoni/Posta",
+    "to": "Makumbusho",
+    "via": "Mwanyamala",
+    "distanceKm": 9.1,
+    "fare": 700
+  },
+  {
+    "id": 5513372,
+    "ref": "66",
+    "name": "Makumbusho - Kivukoni/Posta (via Mwanyamala)",
+    "from": "Makumbusho",
+    "to": "Kivukoni/Posta",
+    "via": "Mwanyamala",
+    "distanceKm": 7.8,
+    "fare": 700
+  },
+  {
+    "id": 5513462,
+    "ref": "169",
+    "name": "Temeke/Mtongani - Kawe",
+    "from": "Mtoni Mtongani",
+    "to": "Kawe",
+    "via": null,
+    "distanceKm": 20.3,
+    "fare": 1000
+  },
+  {
+    "id": 5513552,
+    "ref": "169",
+    "name": "Kawe - Temeke/Mtongani",
+    "from": "Kawe",
+    "to": "Mtoni Mtongani",
+    "via": null,
+    "distanceKm": 20.3,
+    "fare": 1000
+  },
+  {
+    "id": 5513578,
+    "ref": "176",
+    "name": "Mtoni Mtongani - Ubungo",
+    "from": "Mtoni Mtongani",
+    "to": "Ubungo",
+    "via": null,
+    "distanceKm": 15.6,
+    "fare": 900
+  },
+  {
+    "id": 5513579,
+    "ref": "176",
+    "name": "Ubungo - Mtoni Mtongani",
+    "from": "Ubungo",
+    "to": "Mtoni Mtongani",
+    "via": null,
+    "distanceKm": 15.6,
+    "fare": 900
+  },
+  {
+    "id": 5513617,
+    "ref": "177",
+    "name": "Tegeta - Ubungo",
+    "from": "Tegeta",
+    "to": "Ubungo",
+    "via": null,
+    "distanceKm": 17.6,
+    "fare": 900
+  },
+  {
+    "id": 5513659,
+    "ref": "195",
+    "name": "Ubungo - Yombo Vituka",
+    "from": "Ubungo",
+    "to": "Yombo Vituka",
+    "via": null,
+    "distanceKm": 13.4,
+    "fare": 800
+  },
+  {
+    "id": 5513703,
+    "ref": "11",
+    "name": "Buguruni - Machimbo",
+    "from": "Buguruni",
+    "to": "Machimbo",
+    "via": null,
+    "distanceKm": 7.8,
+    "fare": 700
+  },
+  {
+    "id": 5513704,
+    "ref": "11",
+    "name": "Machimbo - Buguruni",
+    "from": "Machimbo",
+    "to": "Buguruni",
+    "via": null,
+    "distanceKm": 7.8,
+    "fare": 700
+  },
+  {
+    "id": 5513809,
+    "ref": "140",
+    "name": "Kinyerezi - Tabata Segerea",
+    "from": "Kinyerezi",
+    "to": "Tabata Segerea",
+    "via": null,
+    "distanceKm": 4.3,
+    "fare": 700
+  },
+  {
+    "id": 5517516,
+    "ref": "30",
+    "name": "Gongo la Mboto - Mwenge (via Sam Nujoma Rd)",
+    "from": "Gongo la Mboto",
+    "to": "Mwenge",
+    "via": "Sam Nujoma Rd",
+    "distanceKm": 25.2,
+    "fare": 1200
+  },
+  {
+    "id": 5519442,
+    "ref": "151",
+    "name": "Posta - Tegeta (via A.H. Mwinyi Rd)",
+    "from": "Posta",
+    "to": "Tegeta",
+    "via": "A.H. Mwinyi Rd",
+    "distanceKm": 23.6,
+    "fare": 1000
+  },
+  {
+    "id": 5522659,
+    "ref": "124",
+    "name": "Makoka - Riverside (Ubungo)",
+    "from": "Makoka",
+    "to": "Riverside (Ubungo)",
+    "via": null,
+    "distanceKm": 4.8,
+    "fare": 700
+  },
+  {
+    "id": 5522660,
+    "ref": "124",
+    "name": "Riverside (Ubungo) - Makoka",
+    "from": "Riverside (Ubungo)",
+    "to": "Makoka",
+    "via": null,
+    "distanceKm": 4.8,
+    "fare": 700
+  },
+  {
+    "id": 5522698,
+    "ref": "127",
+    "name": "Buguruni - Tabata Chang'ombe/(Barakuda)",
+    "from": "Buguruni",
+    "to": "Tabata Chang'ombe/(Barakuda)",
+    "via": null,
+    "distanceKm": 6.1,
+    "fare": 700
+  },
+  {
+    "id": 5522699,
+    "ref": "127",
+    "name": "Tabata Chang'ombe/(Barakuda) - Buguruni",
+    "from": "Tabata Chang'ombe/(Barakuda)",
+    "to": "Buguruni",
+    "via": null,
+    "distanceKm": 6.1,
+    "fare": 700
+  },
+  {
+    "id": 5522783,
+    "ref": "128",
+    "name": "Tabata Chang'ombe/(Barakuda) - Ubungo",
+    "from": "Tabata Chang'ombe/(Barakuda)",
+    "to": "Ubungo",
+    "via": null,
+    "distanceKm": 10,
+    "fare": 700
+  },
+  {
+    "id": 5522784,
+    "ref": "128",
+    "name": "Ubungo - Tabata Chang'ombe/(Barakuda)",
+    "from": "Ubungo",
+    "to": "Tabata Chang'ombe/(Barakuda)",
+    "via": null,
+    "distanceKm": 9.9,
+    "fare": 700
+  },
+  {
+    "id": 5523054,
+    "ref": "129",
+    "name": "Tabata Chang'ombe/(Barakuda) - Vingunguti (Via Bakhresa)",
+    "from": "Tabata Chang'ombe/(Barakuda)",
+    "to": "Vingunguti",
+    "via": null,
+    "distanceKm": 7.6,
+    "fare": 700
+  },
+  {
+    "id": 5523055,
+    "ref": "129",
+    "name": "Vingunguti (Via Bakhresa) - Tabata Chang'Ombe/(Barakuda)",
+    "from": "Vingunguti",
+    "to": "Tabata Chang'ombe/(Barakuda)",
+    "via": null,
+    "distanceKm": 7.3,
+    "fare": 700
+  },
+  {
+    "id": 5524813,
+    "ref": "136",
+    "name": "Tabata Kimanga - Ubungo",
+    "from": "Tabata Kimanga",
+    "to": "Ubungo",
+    "via": null,
+    "distanceKm": 10.9,
+    "fare": 800
+  },
+  {
+    "id": 5524814,
+    "ref": "136",
+    "name": "Ubungo - Tabata Kimanga",
+    "from": "Ubungo",
+    "to": "Tabata Kimanga",
+    "via": null,
+    "distanceKm": 10.9,
+    "fare": 800
+  },
+  {
+    "id": 5525101,
+    "ref": "188",
+    "name": "Kivukoni - Vingunguti",
+    "from": "Kivukoni",
+    "to": "Vingunguti",
+    "via": null,
+    "distanceKm": 10.7,
+    "fare": 800
+  },
+  {
+    "id": 5525102,
+    "ref": "188",
+    "name": "Vingunguti - Kivukoni",
+    "from": "Vingunguti",
+    "to": "Kivukoni",
+    "via": null,
+    "distanceKm": 11,
+    "fare": 800
+  },
+  {
+    "id": 5525190,
+    "ref": "193",
+    "name": "Muhimbili - Yombo Vituka",
+    "from": "Muhimbili",
+    "to": "Yombo Vituka",
+    "via": null,
+    "distanceKm": 11.6,
+    "fare": 800
+  },
+  {
+    "id": 5525191,
+    "ref": "193",
+    "name": "Yombo Vituka - Muhimbili",
+    "from": "Yombo Vituka",
+    "to": "Muhimbili",
+    "via": null,
+    "distanceKm": 12.7,
+    "fare": 800
+  },
+  {
+    "id": 5525267,
+    "ref": "2",
+    "name": "Kinyantira (Shule) - Banana",
+    "from": "Kinyantira (Shule)",
+    "to": "Banana",
+    "via": null,
+    "distanceKm": 6.5,
+    "fare": 700
+  },
+  {
+    "id": 5525273,
+    "ref": "3",
+    "name": "Kitunda - Banana",
+    "from": "Kitunda",
+    "to": "Banana",
+    "via": null,
+    "distanceKm": 4.1,
+    "fare": 700
+  },
+  {
+    "id": 5525346,
+    "ref": "30",
+    "name": "Mwenge - Gongo la Mboto (via Sam Nujoma Rd)",
+    "from": "Mwenge",
+    "to": "Gongo la Mboto",
+    "via": "Sam Nujoma Rd",
+    "distanceKm": 25.1,
+    "fare": 1200
+  },
+  {
+    "id": 5525366,
+    "ref": "31",
+    "name": "Gongo la Mboto - Mwenge (via Uhuru/Kawawa Rd)",
+    "from": "Gongo la Mboto",
+    "to": "Mwenge",
+    "via": "Uhuru/Kawawa Rd",
+    "distanceKm": 26.9,
+    "fare": 1200
+  },
+  {
+    "id": 5525409,
+    "ref": "31",
+    "name": "Mwenge - Gongo la Mboto (via Uhuru/Kawawa Rd)",
+    "from": "Mwenge",
+    "to": "Gongo la Mboto",
+    "via": "Uhuru/Kawawa Rd",
+    "distanceKm": 27.2,
+    "fare": 1200
+  },
+  {
+    "id": 5528272,
+    "ref": "94",
+    "name": "Buguruni - Mbezi Luis (via Morogoro/Mandela Rd)",
+    "from": "Buguruni",
+    "to": "Mbezi - Luis",
+    "via": "Morogoro/Mandela Rd",
+    "distanceKm": 13.1,
+    "fare": 800
+  },
+  {
+    "id": 5528348,
+    "ref": "96",
+    "name": "Kariakoo - Mbezi Luis",
+    "from": "Kariakoo",
+    "to": "Mbezi Luis",
+    "via": null,
+    "distanceKm": 14.6,
+    "fare": 800
+  },
+  {
+    "id": 5528421,
+    "ref": "121",
+    "name": "Pugu Kajiungeni - Buguruni/Gongo la Mboto",
+    "from": "Pugu Kajiungeni",
+    "to": "- Buguruni/Gongo la Mboto",
+    "via": null,
+    "distanceKm": 4.8,
+    "fare": 700
+  },
+  {
+    "id": 5528423,
+    "ref": "121",
+    "name": "Buguruni/Gongo la Mboto - Pugu Kajiungeni",
+    "from": "Buguruni/Gongo la Mboto",
+    "to": "Pugu Kajiungeni",
+    "via": null,
+    "distanceKm": 4.8,
+    "fare": 700
+  },
+  {
+    "id": 5528429,
+    "ref": "122",
+    "name": "Pugu Kwalala - Shule Ya Uhuru/Gongo la Mboto",
+    "from": "Pugu Kwalala",
+    "to": "Shule Ya Uhuru/Gongo la Mboto",
+    "via": null,
+    "distanceKm": 4.8,
+    "fare": 700
+  },
+  {
+    "id": 5528432,
+    "ref": "122",
+    "name": "Shule Ya Uhuru/Gongo la Mboto - Pugu Kwalala",
+    "from": "Shule Ya Uhuru/Gongo la Mboto",
+    "to": "Pugu Kwalala",
+    "via": null,
+    "distanceKm": 4.8,
+    "fare": 700
+  },
+  {
+    "id": 5528483,
+    "ref": "125",
+    "name": "Mbagala Rangi 3 - Stesheni",
+    "from": "Mbagala Rangi 3",
+    "to": "Stesheni",
+    "via": null,
+    "distanceKm": 14.6,
+    "fare": 800
+  },
+  {
+    "id": 5528502,
+    "ref": "133",
+    "name": "Mnazi Mmoja - Tabata Kimanga",
+    "from": "Mnazi Mmoja",
+    "to": "Tabata Kimanga",
+    "via": null,
+    "distanceKm": 11.4,
+    "fare": 800
+  },
+  {
+    "id": 5529876,
+    "ref": "161",
+    "name": "Temeke - Muhimbili (via Changombe Rd)",
+    "from": "Temeke",
+    "to": "Muhimbili",
+    "via": "Changombe Rd",
+    "distanceKm": 8.5,
+    "fare": 700
+  },
+  {
+    "id": 5529893,
+    "ref": "161",
+    "name": "Muhimbili - Temeke (via Changombe Rd)",
+    "from": "Muhimbili",
+    "to": "Temeke",
+    "via": "Changombe Rd",
+    "distanceKm": 9.1,
+    "fare": 700
+  },
+  {
+    "id": 5529913,
+    "ref": "162",
+    "name": "Temeke - Mwenge/Makumbusho (via Kawawa Rd)",
+    "from": "Temeke",
+    "to": "Mwenge/Makumbusho",
+    "via": "Kawawa Rd",
+    "distanceKm": 13.2,
+    "fare": 800
+  },
+  {
+    "id": 5530001,
+    "ref": "162",
+    "name": "Mwenge/Makumbusho - Temeke (via Kawawa Rd)",
+    "from": "Mwenge/Makumbusho",
+    "to": "Temeke",
+    "via": "(via Kawawa Rd)",
+    "distanceKm": 13.4,
+    "fare": 800
+  },
+  {
+    "id": 5530341,
+    "ref": "167",
+    "name": "Temeke - Vingunguti",
+    "from": "Temeke",
+    "to": "Vingunguti",
+    "via": null,
+    "distanceKm": 7.1,
+    "fare": 700
+  },
+  {
+    "id": 5531396,
+    "ref": "167",
+    "name": "Vingunguti - Temeke",
+    "from": "Vingunguti",
+    "to": "Temeke",
+    "via": null,
+    "distanceKm": 7.3,
+    "fare": 700
+  },
+  {
+    "id": 5532166,
+    "ref": "190",
+    "name": "Ubungo - Vingunguti",
+    "from": "Ubungo",
+    "to": "Vingunguti",
+    "via": null,
+    "distanceKm": 12.9,
+    "fare": 800
+  },
+  {
+    "id": 5532447,
+    "ref": "190",
+    "name": "Vingunguti - Ubungo",
+    "from": "Vingunguti",
+    "to": "Ubungo",
+    "via": null,
+    "distanceKm": 12.4,
+    "fare": 800
+  },
+  {
+    "id": 5541619,
+    "ref": "126",
+    "name": "Tabata Chang'Ombe (Barakuda) - Mnazi Mmoja",
+    "from": "Tabata Chang'Ombe (Barakuda)",
+    "to": "Mnazi Mmoja",
+    "via": null,
+    "distanceKm": 10.5,
+    "fare": 800
+  },
+  {
+    "id": 5544665,
+    "ref": "126",
+    "name": "Mnazi Mmoja - Tabata Chang'Ombe (Barakuda)",
+    "from": "Mnazi Mmoja",
+    "to": "Tabata Chang'Ombe (Barakuda)",
+    "via": null,
+    "distanceKm": 10.5,
+    "fare": 800
+  },
+  {
+    "id": 5545850,
+    "ref": "105",
+    "name": "Mbezi Luis - Ubungo",
+    "from": "Mbezi Luis",
+    "to": "Ubungo",
+    "via": null,
+    "distanceKm": 7.2,
+    "fare": 700
+  },
+  {
+    "id": 5545940,
+    "ref": "104",
+    "name": "Muhimbili - Mbezi Luis",
+    "from": "Muhimbili",
+    "to": "Mbezi Luis",
+    "via": null,
+    "distanceKm": 14.5,
+    "fare": 800
+  },
+  {
+    "id": 5545953,
+    "ref": "105",
+    "name": "Ubungo - Mbezi Luis",
+    "from": "Ubungo",
+    "to": "Mbezi Luis",
+    "via": null,
+    "distanceKm": 7.2,
+    "fare": 700
+  },
+  {
+    "id": 5568867,
+    "ref": "4",
+    "name": "Kivule - Banana",
+    "from": "Kivule",
+    "to": "Banana",
+    "via": null,
+    "distanceKm": 14,
+    "fare": 800
+  },
+  {
+    "id": 5568900,
+    "ref": "18",
+    "name": "Buguruni - Yombo Vituka/Viwandani",
+    "from": "Buguruni",
+    "to": "Yombo Vituka/Viwandani",
+    "via": null,
+    "distanceKm": 5.5,
+    "fare": 700
+  },
+  {
+    "id": 5568901,
+    "ref": "18",
+    "name": "Yombo Vituka/Viwandani - Buguruni",
+    "from": "Yombo Vituka",
+    "to": "Buguruni",
+    "via": null,
+    "distanceKm": 6.7,
+    "fare": 700
+  },
+  {
+    "id": 5568981,
+    "ref": "57",
+    "name": "Mabibo Mwisho - Muhimbili (via Kigogo)",
+    "from": "Mabibo Mwisho",
+    "to": "Muhimbili",
+    "via": null,
+    "distanceKm": 9.4,
+    "fare": 700
+  },
+  {
+    "id": 5568982,
+    "ref": "57",
+    "name": "Muhimbili - Mabibo Mwisho (via Kigogo)",
+    "from": "Muhimbili",
+    "to": "Buguruni",
+    "via": null,
+    "distanceKm": 9.4,
+    "fare": 700
+  },
+  {
+    "id": 5569027,
+    "ref": "68",
+    "name": "Makongo Juu - Makumbusho",
+    "from": "Makongo Juu",
+    "to": "Makumbusho",
+    "via": null,
+    "distanceKm": 10.2,
+    "fare": 800
+  },
+  {
+    "id": 5569028,
+    "ref": "68",
+    "name": "Makumbusho - Makongo Juu",
+    "from": "Makumbusho",
+    "to": "Makongo Juu",
+    "via": null,
+    "distanceKm": 9.8,
+    "fare": 700
+  },
+  {
+    "id": 5569190,
+    "ref": "83",
+    "name": "Mbagala Rangi 3 - Mbande",
+    "from": "Mbagala Rangi 3",
+    "to": "Mbande",
+    "via": null,
+    "distanceKm": 10.4,
+    "fare": 800
+  },
+  {
+    "id": 5569191,
+    "ref": "83",
+    "name": "Mbande - Mbagala Rangi 3",
+    "from": "Mbande",
+    "to": "Mbagala Rangi 3",
+    "via": null,
+    "distanceKm": 10.3,
+    "fare": 800
+  },
+  {
+    "id": 5569241,
+    "ref": "97",
+    "name": "Kawe - Mbezi Luis",
+    "from": "Kawe",
+    "to": "Mbezi Luis",
+    "via": null,
+    "distanceKm": 14.8,
+    "fare": 800
+  },
+  {
+    "id": 5569242,
+    "ref": "97",
+    "name": "Mbezi Luis - Kawe",
+    "from": "Mbezi Luis",
+    "to": "Kawe",
+    "via": null,
+    "distanceKm": 14.7,
+    "fare": 800
+  },
+  {
+    "id": 5579031,
+    "ref": "139",
+    "name": "Bonyokwa - Tabata Segerea",
+    "from": "Bonyokwa",
+    "to": "Tabata Segerea",
+    "via": null,
+    "distanceKm": 0.4,
+    "fare": 700
+  },
+  {
+    "id": 5579075,
+    "ref": "138",
+    "name": "Majumba Sita - Tabata Kinyerezi",
+    "from": "Majumba Sita",
+    "to": "Tabata Kinyerezi",
+    "via": null,
+    "distanceKm": 6.6,
+    "fare": 700
+  },
+  {
+    "id": 5579123,
+    "ref": "145",
+    "name": "Tabata Segerea - Temeke/Tandika",
+    "from": "Tabata Segerea",
+    "to": "Temeke/Tandika",
+    "via": "Buguruni",
+    "distanceKm": 13.5,
+    "fare": 800
+  },
+  {
+    "id": 5579218,
+    "ref": "175",
+    "name": "Mnazi Mmoja (Via Mandela Rd) - Ubungo",
+    "from": "Ubungo",
+    "to": "Ubungo",
+    "via": null,
+    "distanceKm": 13.1,
+    "fare": 800
+  },
+  {
+    "id": 5579219,
+    "ref": "175",
+    "name": "Ubungo - Mnazi Mmoja (Via Mandela Rd)",
+    "from": "Ubungo",
+    "to": "Mnazi Mmoja",
+    "via": null,
+    "distanceKm": 13.2,
+    "fare": 800
+  },
+  {
+    "id": 5580639,
+    "ref": "191",
+    "name": "Makumbusho - Vingunguti",
+    "from": "Makumbusho",
+    "to": "Vingunguti",
+    "via": null,
+    "distanceKm": 15.6,
+    "fare": 900
+  },
+  {
+    "id": 5580640,
+    "ref": "191",
+    "name": "Vingunguti - Makumbusho",
+    "from": "Vingunguti",
+    "to": "Makumbusho",
+    "via": null,
+    "distanceKm": 15.4,
+    "fare": 900
+  },
+  {
+    "id": 5589030,
+    "ref": "98",
+    "name": "Kivukoni/Posta - Mbezi Luis",
+    "from": "Kivukoni/Posta",
+    "to": "Mbezi Luis",
+    "via": null,
+    "distanceKm": 15.8,
+    "fare": 900
+  },
+  {
+    "id": 5589094,
+    "ref": "51",
+    "name": "Muhimbili - Kimara Mwisho",
+    "from": "Muhimbili",
+    "to": "Kimara Mwisho",
+    "via": null,
+    "distanceKm": 9,
+    "fare": 700
+  },
+  {
+    "id": 5594525,
+    "ref": "78",
+    "name": "Mbagala Rangi 3 - Kawe",
+    "from": "Mbagala Rangi 3",
+    "to": "Kawe",
+    "via": null,
+    "distanceKm": 25.7,
+    "fare": 1200
+  },
+  {
+    "id": 5601867,
+    "ref": "141",
+    "name": "Mnazi Mmoja - Tabata Segerea",
+    "from": "Mnazi Mmoja",
+    "to": "Tabata Segerea",
+    "via": null,
+    "distanceKm": 13.6,
+    "fare": 800
+  },
+  {
+    "id": 5601956,
+    "ref": "165",
+    "name": "Temeke - Stesheni",
+    "from": "Temeke",
+    "to": "Stesheni",
+    "via": null,
+    "distanceKm": 7.7,
+    "fare": 700
+  },
+  {
+    "id": 5602042,
+    "ref": "163",
+    "name": "Nzasa - Temeke",
+    "from": "Nzasa",
+    "to": "Temeke",
+    "via": null,
+    "distanceKm": 7.7,
+    "fare": 700
+  },
+  {
+    "id": 5602109,
+    "ref": "42",
+    "name": "Kongowe - Kigamboni",
+    "from": "Kongowe",
+    "to": "Kigamboni",
+    "via": null,
+    "distanceKm": 25.1,
+    "fare": 1200
+  },
+  {
+    "id": 5640576,
+    "ref": "179",
+    "name": "Changanyikeni - Ubungo/Mawasiliano",
+    "from": "Changanyikeni",
+    "to": "Ubungo/Mawasiliano",
+    "via": null,
+    "distanceKm": 7.6,
+    "fare": 700
+  },
+  {
+    "id": 5640577,
+    "ref": "179",
+    "name": "Ubungo/Mawasiliano - Changanyikeni",
+    "from": "Ubungo/Mawasiliano",
+    "to": "Changanyikeni",
+    "via": null,
+    "distanceKm": 7.5,
+    "fare": 700
+  },
+  {
+    "id": 5640789,
+    "ref": "76",
+    "name": "Charambe - Mbagala Rangi 3",
+    "from": "Charambe",
+    "to": "Mbagala Rangi 3",
+    "via": null,
+    "distanceKm": 2.2,
+    "fare": 700
+  },
+  {
+    "id": 5640790,
+    "ref": "76",
+    "name": "Mbagala Rangi 3 - Charambe",
+    "from": "Mbagala Rangi 3",
+    "to": "Charambe",
+    "via": null,
+    "distanceKm": 2.6,
+    "fare": 700
+  },
+  {
+    "id": 5644821,
+    "ref": "60",
+    "name": "Mabibo Mwisho - Makumbusho",
+    "from": "Mabibo Mwisho",
+    "to": "Makumbusho",
+    "via": null,
+    "distanceKm": 10.1,
+    "fare": 800
+  },
+  {
+    "id": 5644822,
+    "ref": "60",
+    "name": "Makumbusho - Mabibo Mwisho",
+    "from": "Makumbusho",
+    "to": "Mabibo",
+    "via": null,
+    "distanceKm": 10.1,
+    "fare": 800
+  },
+  {
+    "id": 5644848,
+    "ref": "58",
+    "name": "Kariakoo - Mabibo Mwisho Via Moro Rd",
+    "from": "Kariakoo",
+    "to": "Mabibo Mwisho",
+    "via": null,
+    "distanceKm": 8.5,
+    "fare": 700
+  },
+  {
+    "id": 5644849,
+    "ref": "58",
+    "name": "Mabibo Mwisho - Kariakoo via Moro Rd",
+    "from": "Mabibo Mwisho",
+    "to": "Kariakoo",
+    "via": null,
+    "distanceKm": 8.4,
+    "fare": 700
+  },
+  {
+    "id": 5644901,
+    "ref": "34",
+    "name": "Kariakoo - Kawe",
+    "from": "Kariakoo",
+    "to": "Kawe",
+    "via": null,
+    "distanceKm": 14.5,
+    "fare": 800
+  },
+  {
+    "id": 5644902,
+    "ref": "34",
+    "name": "Kawe - Kariakoo",
+    "from": "Kawe",
+    "to": "Kariakoo",
+    "via": null,
+    "distanceKm": 14,
+    "fare": 800
+  },
+  {
+    "id": 5644971,
+    "ref": "168",
+    "name": "Kiburugwa - Mbagala Zakhem",
+    "from": "Kiburugwa",
+    "to": "Mbagala Zakhem",
+    "via": null,
+    "distanceKm": 1.4,
+    "fare": 700
+  },
+  {
+    "id": 5644972,
+    "ref": "168",
+    "name": "Mbagala Zakhem - Kiburugwa",
+    "from": "Mbagala Zakhem",
+    "to": "Charambe",
+    "via": null,
+    "distanceKm": 1.4,
+    "fare": 700
+  },
+  {
+    "id": 5648944,
+    "ref": "92",
+    "name": "Mbagala Zakhem - Mbagala Kuu",
+    "from": "Mbagala Zakhem",
+    "to": "Mbagala Kuu",
+    "via": null,
+    "distanceKm": 2.7,
+    "fare": 700
+  },
+  {
+    "id": 5650005,
+    "ref": "110",
+    "name": "Kariakoo - Makumbusho via Shekilango Rd",
+    "from": "Kariakoo",
+    "to": "Makumbusho",
+    "via": null,
+    "distanceKm": 12.6,
+    "fare": 800
+  },
+  {
+    "id": 5650006,
+    "ref": "110",
+    "name": "Makumbusho - Kariakoo via Shekilango Rd",
+    "from": "Makumbusho",
+    "to": "Kariakoo",
+    "via": null,
+    "distanceKm": 12.4,
+    "fare": 800
+  },
+  {
+    "id": 5650021,
+    "ref": "41",
+    "name": "Kigamboni - Kisiwani",
+    "from": "Kigamboni",
+    "to": "Kisiwani",
+    "via": null,
+    "distanceKm": 5.4,
+    "fare": 700
+  },
+  {
+    "id": 5650022,
+    "ref": "41",
+    "name": "Kisiwani - Kigamboni",
+    "from": "Kisiwani",
+    "to": "Kigamboni",
+    "via": null,
+    "distanceKm": 5.4,
+    "fare": 700
+  },
+  {
+    "id": 5650098,
+    "ref": "112",
+    "name": "Makumbusho - Posta via Shekilango Rd",
+    "from": "Makumbusho",
+    "to": "Posta",
+    "via": null,
+    "distanceKm": 13.9,
+    "fare": 800
+  },
+  {
+    "id": 5650099,
+    "ref": "112",
+    "name": "Posta - Makumbusho via Shekilango Rd",
+    "from": "Posta",
+    "to": "Makumbusho",
+    "via": null,
+    "distanceKm": 14.2,
+    "fare": 800
+  },
+  {
+    "id": 5650113,
+    "ref": "56",
+    "name": "Mabibo Mwisho - Mnazi Mmoja (via Kigogo)",
+    "from": "Mabibo Mwisho",
+    "to": "Mnazi Mmoja",
+    "via": null,
+    "distanceKm": 6.4,
+    "fare": 700
+  },
+  {
+    "id": 5650114,
+    "ref": "56",
+    "name": "Mnazi Mmmoja - Mabibo Mwisho (via Kigogo)",
+    "from": "Mnazi Mmoja",
+    "to": "Buguruni",
+    "via": null,
+    "distanceKm": 6.4,
+    "fare": 700
+  },
+  {
+    "id": 5650136,
+    "ref": "173",
+    "name": "Kariakoo - Ubungo",
+    "from": "Kariakoo",
+    "to": "Ubungo",
+    "via": null,
+    "distanceKm": 10.2,
+    "fare": 800
+  },
+  {
+    "id": 5650137,
+    "ref": "173",
+    "name": "Ubungo - Kariakoo",
+    "from": "Ubungo",
+    "to": "Kariakoo",
+    "via": null,
+    "distanceKm": 9.9,
+    "fare": 700
+  },
+  {
+    "id": 5650248,
+    "ref": "156",
+    "name": "Kariakoo - Temeke via Kilwa Road",
+    "from": "Kariakoo",
+    "to": "Temeke",
+    "via": null,
+    "distanceKm": 8.9,
+    "fare": 700
+  },
+  {
+    "id": 5650249,
+    "ref": "156",
+    "name": "Temeke - Kariakoo via Kilwa Road",
+    "from": "Temeke",
+    "to": "Kariakoo",
+    "via": null,
+    "distanceKm": 11.9,
+    "fare": 800
+  },
+  {
+    "id": 5651482,
+    "ref": "109",
+    "name": "Kariakoo - Makumbusho via Kawawa Road",
+    "from": "Kariakoo",
+    "to": "Makumbusho",
+    "via": "Kawawa Road",
+    "distanceKm": 8.8,
+    "fare": 700
+  },
+  {
+    "id": 5651483,
+    "ref": "109",
+    "name": "Makumbusho - Kariakoo via Kawawa Road",
+    "from": "Makumbusho",
+    "to": "Muhimbili",
+    "via": "Kawawa Rd",
+    "distanceKm": 9.1,
+    "fare": 700
+  },
+  {
+    "id": 5652930,
+    "ref": "135",
+    "name": "Tabata Kimanga - Temeke",
+    "from": "Tabata Kimanga",
+    "to": "Temeke",
+    "via": "Buguruni",
+    "distanceKm": 11,
+    "fare": 800
+  },
+  {
+    "id": 5652931,
+    "ref": "135",
+    "name": "Temeke - Tabata Kimanga",
+    "from": "Temeke",
+    "to": "Tabata Kimanga",
+    "via": "Buguruni",
+    "distanceKm": 11,
+    "fare": 800
+  },
+  {
+    "id": 5653378,
+    "ref": "180",
+    "name": "Posta - Ubungo/Mawasiliano",
+    "from": "Posta",
+    "to": "Ubungo/Mawasiliano",
+    "via": null,
+    "distanceKm": 11.8,
+    "fare": 800
+  },
+  {
+    "id": 5653379,
+    "ref": "180",
+    "name": "Ubungo/Mawasiliano - Posta",
+    "from": "Ubungo/Mawasiliano",
+    "to": "Posta",
+    "via": null,
+    "distanceKm": 11.2,
+    "fare": 800
+  },
+  {
+    "id": 5653851,
+    "ref": "73",
+    "name": "Buguruni - Manzese",
+    "from": "Buguruni",
+    "to": "Manzese",
+    "via": null,
+    "distanceKm": 8.3,
+    "fare": 700
+  },
+  {
+    "id": 5653852,
+    "ref": "73",
+    "name": "Manzese - Buguruni",
+    "from": "Manzese",
+    "to": "Buguruni",
+    "via": null,
+    "distanceKm": 8.3,
+    "fare": 700
+  },
+  {
+    "id": 5655520,
+    "ref": "155",
+    "name": "Charambe - Temeke",
+    "from": "Charambe",
+    "to": "Temeke",
+    "via": null,
+    "distanceKm": 9.4,
+    "fare": 700
+  },
+  {
+    "id": 5655521,
+    "ref": "155",
+    "name": "Temeke - Charambe",
+    "from": "Temeke",
+    "to": "Charambe",
+    "via": null,
+    "distanceKm": 9.5,
+    "fare": 700
+  },
+  {
+    "id": 5655613,
+    "ref": "150",
+    "name": "Mbweni - Tegeta",
+    "from": "Mbweni",
+    "to": "Tegeta",
+    "via": null,
+    "distanceKm": 6.8,
+    "fare": 700
+  },
+  {
+    "id": 5655614,
+    "ref": "150",
+    "name": "Tegeta - Mbweni",
+    "from": "Tegeta",
+    "to": "Mbweni",
+    "via": null,
+    "distanceKm": 6.8,
+    "fare": 700
+  },
+  {
+    "id": 5655773,
+    "ref": "32",
+    "name": "Gongo la Mboto - Temeke",
+    "from": "Gongo la Mboto",
+    "to": "Temeke",
+    "via": null,
+    "distanceKm": 14.1,
+    "fare": 800
+  },
+  {
+    "id": 5655774,
+    "ref": "32",
+    "name": "Temeke - Gongo la Mboto",
+    "from": "Temeke",
+    "to": "Gongo la Mboto",
+    "via": null,
+    "distanceKm": 14,
+    "fare": 800
+  },
+  {
+    "id": 5655777,
+    "ref": "154",
+    "name": "Buza - Tandika",
+    "from": "Buza",
+    "to": "Tandika",
+    "via": null,
+    "distanceKm": 5.1,
+    "fare": 700
+  },
+  {
+    "id": 5655778,
+    "ref": "154",
+    "name": "Tandika - Buza",
+    "from": "Tandika",
+    "to": "Buza",
+    "via": null,
+    "distanceKm": 5.2,
+    "fare": 700
+  },
+  {
+    "id": 5655812,
+    "ref": "196",
+    "name": "Kilungule - Mbagala Rangi 3",
+    "from": "Kilungule",
+    "to": "Mbagala Rangi 3",
+    "via": null,
+    "distanceKm": 3.7,
+    "fare": 700
+  },
+  {
+    "id": 5655813,
+    "ref": "196",
+    "name": "Mbagala Rangi 3 - Kilungule",
+    "from": "Mbagala Rangi 3",
+    "to": "Kilungule",
+    "via": null,
+    "distanceKm": 3.7,
+    "fare": 700
+  },
+  {
+    "id": 5656031,
+    "ref": "123",
+    "name": "Buguruni - Pugu Kajiungeni",
+    "from": "Buguruni",
+    "to": "Pugu Kajiungeni",
+    "via": null,
+    "distanceKm": 16.7,
+    "fare": 900
+  },
+  {
+    "id": 5656032,
+    "ref": "123",
+    "name": "Pugu Kajiungeni - Buguruni",
+    "from": "Pugu Kajiungeni",
+    "to": "Buguruni",
+    "via": null,
+    "distanceKm": 16.7,
+    "fare": 900
+  },
+  {
+    "id": 5656051,
+    "ref": "197",
+    "name": "Mbagala Zakhem - Kwa Mnyani",
+    "from": "Mbagala Zakhem",
+    "to": "Kwa Mnyani",
+    "via": null,
+    "distanceKm": 2.4,
+    "fare": 700
+  },
+  {
+    "id": 5656114,
+    "ref": "130",
+    "name": "Buguruni - Tabata Kimanga",
+    "from": "Buguruni",
+    "to": "Tabata Kimanga",
+    "via": null,
+    "distanceKm": 7.1,
+    "fare": 700
+  },
+  {
+    "id": 5656115,
+    "ref": "130",
+    "name": "Tabata Kimanga - Buguruni",
+    "from": "Tabata Kimanga",
+    "to": "Buguruni",
+    "via": null,
+    "distanceKm": 7.1,
+    "fare": 700
+  },
+  {
+    "id": 5688942,
+    "ref": "67",
+    "name": "Kunduchi - Makumbusho",
+    "from": "Kunduchi",
+    "to": "Makumbusho",
+    "via": null,
+    "distanceKm": 14.9,
+    "fare": 800
+  },
+  {
+    "id": 5688943,
+    "ref": "67",
+    "name": "Makumbusho - Kunduchi",
+    "from": "Makumbusho",
+    "to": "Kunduchi",
+    "via": null,
+    "distanceKm": 14.8,
+    "fare": 800
+  },
+  {
+    "id": 5689895,
+    "ref": "73",
+    "name": "Manzese - Buguruni",
+    "from": "Mburahati/Manzese",
+    "to": "Buguruni",
+    "via": "Kawawa Road",
+    "distanceKm": 8.2,
+    "fare": 700
+  },
+  {
+    "id": 5690112,
+    "ref": "77",
+    "name": "Kariakoo - Mbagala Rangi 3",
+    "from": "Kariakoo",
+    "to": "Mbagala Rangi 3",
+    "via": null,
+    "distanceKm": 13.7,
+    "fare": 800
+  },
+  {
+    "id": 5690113,
+    "ref": "77",
+    "name": "Mbagala Rangi 3 - Kariakoo",
+    "from": "Mbagala Rangi 3",
+    "to": "Kariakoo",
+    "via": null,
+    "distanceKm": 13.7,
+    "fare": 800
+  },
+  {
+    "id": 5690603,
+    "ref": "82",
+    "name": "Makumbusho - Mbagala Rangi 3",
+    "from": "Makumbusho",
+    "to": "Mbagala rangi 3",
+    "via": null,
+    "distanceKm": 20.5,
+    "fare": 1000
+  },
+  {
+    "id": 5690604,
+    "ref": "82",
+    "name": "Mbagala Rangi 3 - Makumbusho",
+    "from": "Mbagala Rangi 3",
+    "to": "Makumbusho",
+    "via": null,
+    "distanceKm": 19.9,
+    "fare": 900
+  },
+  {
+    "id": 5692627,
+    "ref": "178",
+    "name": "Makumbusho - Ubungo (Via Chuo Kikuu)",
+    "from": "Makumbusho",
+    "to": "Ubungo",
+    "via": null,
+    "distanceKm": 9.8,
+    "fare": 700
+  },
+  {
+    "id": 5692628,
+    "ref": "178",
+    "name": "Ubungo - Makumbusho (Via Chuo Kikuu)",
+    "from": "Ubungo",
+    "to": "Makumbusho",
+    "via": null,
+    "distanceKm": 10,
+    "fare": 700
+  },
+  {
+    "id": 5692646,
+    "ref": "183",
+    "name": "Buguruni Rozana - Ukonga Madafu",
+    "from": "Buguruni Rozana",
+    "to": "Ukonga Madafu",
+    "via": "Nyerere Road",
+    "distanceKm": 9.8,
+    "fare": 700
+  },
+  {
+    "id": 5692647,
+    "ref": "183",
+    "name": "Ukonga Madafu - Buguruni Rozana",
+    "from": "Ukonga Madafu",
+    "to": "Buguruni Rozana",
+    "via": null,
+    "distanceKm": 9.7,
+    "fare": 700
+  },
+  {
+    "id": 5692781,
+    "ref": "185",
+    "name": "Mtoni Mtongani - Ukonga Madafu",
+    "from": "Mtoni Mtongani",
+    "to": "Ukonga Madafu",
+    "via": null,
+    "distanceKm": 15.2,
+    "fare": 900
+  },
+  {
+    "id": 5692782,
+    "ref": "185",
+    "name": "Ukonga Madafu - Mtoni Mtongani",
+    "from": "Ukonga Madafu",
+    "to": "Mtoni Mtongani",
+    "via": null,
+    "distanceKm": 15.3,
+    "fare": 900
+  },
+  {
+    "id": 5692803,
+    "ref": "71",
+    "name": "Makumbusho - Stesheni",
+    "from": "Makumbusho",
+    "to": "Stesheni",
+    "via": null,
+    "distanceKm": 9.6,
+    "fare": 700
+  },
+  {
+    "id": 5692804,
+    "ref": "71",
+    "name": "Stesheni - Makumbusho",
+    "from": "Stesheni",
+    "to": "Makumbusho",
+    "via": null,
+    "distanceKm": 9.5,
+    "fare": 700
+  },
+  {
+    "id": 5692829,
+    "ref": "91",
+    "name": "Kichemchemu - Mbagala Zakhem",
+    "from": "Kichemchemu",
+    "to": "Kichemchemu",
+    "via": null,
+    "distanceKm": 1.7,
+    "fare": 700
+  },
+  {
+    "id": 5692830,
+    "ref": "91",
+    "name": "Mbagala Zakhem - Kichemchemu",
+    "from": "Mbagala Zakhem",
+    "to": "Kichemchemu",
+    "via": null,
+    "distanceKm": 1.7,
+    "fare": 700
+  },
+  {
+    "id": 5692946,
+    "ref": "106",
+    "name": "Mnazi Mmoja - Mnyamani",
+    "from": "Mnazi Mmoja",
+    "to": "Mnyamani",
+    "via": null,
+    "distanceKm": 6.5,
+    "fare": 700
+  },
+  {
+    "id": 5692947,
+    "ref": "106",
+    "name": "Mnyamani - Mnazi Mmoja",
+    "from": "Mnyamani",
+    "to": "Mnazi Mmoja",
+    "via": null,
+    "distanceKm": 5.5,
+    "fare": 700
+  },
+  {
+    "id": 5693528,
+    "ref": "134",
+    "name": "Makumbusho - Tabata Kimanga",
+    "from": "Makumbusho",
+    "to": "Tabata Kimanga",
+    "via": null,
+    "distanceKm": 16.2,
+    "fare": 900
+  },
+  {
+    "id": 5693529,
+    "ref": "134",
+    "name": "Tabata Kimanga - Makumbusho",
+    "from": "Tabata Kimanga",
+    "to": "Makumbusho",
+    "via": null,
+    "distanceKm": 16.5,
+    "fare": 900
+  },
+  {
+    "id": 5693611,
+    "ref": "137",
+    "name": "Buguruni - Tabata Kinyerezi",
+    "from": "Buguruni",
+    "to": "Buguruni",
+    "via": null,
+    "distanceKm": 13.8,
+    "fare": 800
+  },
+  {
+    "id": 5693612,
+    "ref": "137",
+    "name": "Tabata Kinyerezi - Buguruni",
+    "from": "Tabata Segerea",
+    "to": "Buguruni",
+    "via": null,
+    "distanceKm": 13.8,
+    "fare": 800
+  },
+  {
+    "id": 5694476,
+    "ref": "159",
+    "name": "Mbagala Kuu - Temeke",
+    "from": "Mbagala Kuu",
+    "to": "Temeke",
+    "via": null,
+    "distanceKm": 8.2,
+    "fare": 700
+  },
+  {
+    "id": 5694477,
+    "ref": "159",
+    "name": "Temeke - Mbagala Kuu",
+    "from": "Temeke",
+    "to": "Mbagala Kuu",
+    "via": null,
+    "distanceKm": 8.2,
+    "fare": 700
+  },
+  {
+    "id": 5694489,
+    "ref": "143",
+    "name": "Makumbusho - Tabata Segerea",
+    "from": "Makumbusho",
+    "to": "Tabata Segerea",
+    "via": null,
+    "distanceKm": 18.5,
+    "fare": 900
+  },
+  {
+    "id": 5694490,
+    "ref": "143",
+    "name": "Tabata Segerea - Makumbusho",
+    "from": "Tabata Segerea",
+    "to": "Makumbusho",
+    "via": null,
+    "distanceKm": 18.8,
+    "fare": 900
+  },
+  {
+    "id": 5694544,
+    "ref": "166",
+    "name": "Temeke - Ubungo",
+    "from": "Temeke",
+    "to": "Ubungo",
+    "via": null,
+    "distanceKm": 13.4,
+    "fare": 800
+  },
+  {
+    "id": 5694545,
+    "ref": "166",
+    "name": "Ubungo - buguruni",
+    "from": "Ubungo",
+    "to": "Temeke",
+    "via": null,
+    "distanceKm": 13.5,
+    "fare": 800
+  }
+]

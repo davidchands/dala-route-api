@@ -5,7 +5,9 @@
 
 A routing API for Dar es Salaam's daladala (informal minibus) network. Give it an origin and a destination, and it returns **every plausible way to get there**, direct or via a transfer, each with a full fare breakdown, so commuters can compare options instead of guessing.
 
-There is no official, structured data for daladala routes anywhere. This project is an attempt to build that data layer from the ground up: a simple graph of known bus legs, queried with a straightforward path-finding engine.
+There is no official, structured routing service for daladala anywhere. This project closes that gap with an open, queryable dataset: **294 real routes sourced from OpenStreetMap** (mapped by the [Ramani Huria](https://ramanihuria.org/) project, real people riding real daladalas), with fares derived from LATRA's official distance-based tariff, plus a crowdsourcing loop so anyone can add or correct routes over time.
+
+Route data (c) [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the [Open Database License](https://opendatacommons.org/licenses/odbl/).
 
 ---
 
@@ -27,7 +29,7 @@ Get back every option, cheapest first:
       "totalFare": 1000,
       "path": ["Bunju", "Mawasiliano"],
       "legs": [
-        { "from": "Bunju", "to": "Mawasiliano", "fare": 1000, "line": "Bunju - Mawasiliano" }
+        { "from": "Bunju", "to": "Mawasiliano", "fare": 1000, "line": "Bunju - Mawasiliano", "via": null }
       ]
     },
     {
@@ -35,8 +37,8 @@ Get back every option, cheapest first:
       "totalFare": 1400,
       "path": ["Bunju", "Mwenge", "Mawasiliano"],
       "legs": [
-        { "from": "Bunju", "to": "Mwenge", "fare": 800, "line": "Bunju - Mwenge" },
-        { "from": "Mwenge", "to": "Mawasiliano", "fare": 600, "line": "Mwenge - Mawasiliano" }
+        { "from": "Bunju", "to": "Mwenge", "fare": 800, "line": "Bunju - Mwenge", "via": null },
+        { "from": "Mwenge", "to": "Mawasiliano", "fare": 600, "line": "Mwenge - Mawasiliano", "via": "Shekilango Rd" }
       ]
     }
   ],
@@ -57,7 +59,7 @@ Dar es Salaam's daladala network isn't mapped by Google Maps or any other mainst
 - Fares are summed per path, and all paths are returned sorted cheapest-first.
 - This is intentionally *not* a single-shortest-path (Dijkstra/A\*) search. The goal is to surface real alternatives, not to compute one "optimal" answer.
 
-See [`routing.js`](routing.js) for the full implementation. It's a single, dependency-free function that only cares about a flat list of `{ from, to, fare, line }` edges, regardless of where that data comes from.
+See [`routing.js`](routing.js) for the full implementation. It's a single, dependency-free function that only cares about a flat list of `{ from, to, fare, line, via }` edges, regardless of where that data comes from.
 
 ## Tech stack
 
@@ -73,14 +75,21 @@ See [`routing.js`](routing.js) for the full implementation. It's a single, depen
 ## Project structure
 
 ```
-data/routes.js        one-time seed data (dummy legs), only used to bootstrap a fresh database
-prisma/schema.prisma   Hub and RouteLeg models
-prisma/seed.js         loads data/routes.js into the database
-prisma/client.js       shared Prisma client instance (driver-adapter based)
-routing.js              the core path-finding and fare-summing logic
-server.js                Express app exposing the HTTP API
-test.js                  a small script that runs routing.js directly against sample queries
+data/osm-routes.json    294 real daladala routes pulled from OpenStreetMap, with distance
+                          and LATRA-derived fare precomputed (see "Where the data comes from")
+prisma/schema.prisma     Hub and RouteLeg models
+prisma/seed.js           imports data/osm-routes.json as approved routes (see warning below)
+prisma/client.js         shared Prisma client instance (driver-adapter based)
+routing.js                the core path-finding and fare-summing logic
+server.js                  Express app exposing the HTTP API
+test.js                    a small script that runs routing.js directly against sample queries
 ```
+
+### Where the data comes from
+
+`data/osm-routes.json` was built by querying OpenStreetMap's Overpass API for every relation tagged `network: "Daladala"` (mapped by the Ramani Huria project), then computing each route's real road distance from its mapped geometry, then mapping that distance to LATRA's official fare bands. It is not hand-typed or dummy data.
+
+**`npm run seed` is destructive against whatever database it's pointed at**: it deletes every `RouteLeg` with `status: "approved"` and reinserts from this file, while leaving `pending`/`rejected` rows (real user submissions) untouched. Don't run it against the production database unless you specifically mean to reset approved routes back to this snapshot, real crowdsourced approvals made after the last seed would need to be re-approved.
 
 ## Getting started
 
@@ -103,7 +112,7 @@ Create a `.env` file in the project root with your database connection string:
 DATABASE_URL="postgresql://user:password@host/dbname?sslmode=require"
 ```
 
-Run the migration to create the tables, then seed some sample data:
+Run the migration to create the tables, then seed real route data:
 
 ```bash
 npx prisma migrate dev
@@ -151,12 +160,13 @@ Request body:
   "destination": "Mwenge",
   "fare": 800,
   "line": "Bunju - Mwenge",
+  "via": "Optional, e.g. Shekilango Rd, only needed if this daladala has more than one variant",
   "contributorName": "Optional",
   "contributorNote": "Optional"
 }
 ```
 
-Only `origin`, `destination`, and `fare` are required. `fare` must be a whole number between 1 and 200,000 TZS.
+Only `origin`, `destination`, and `fare` are required. `fare` must be a whole number between 1 and 200,000 TZS. Hub name lookups are case-insensitive, "bunju" and "Bunju" resolve to the same hub.
 
 | Response | Meaning |
 |---|---|
@@ -168,7 +178,7 @@ Approving or rejecting a submission is currently manual: open [Prisma Studio](ht
 
 ## Contributing data
 
-**If you're looking to add or fix routes, `data/routes.js` is not the way to do it.** That file is only used once, to seed a brand-new empty database (your own local one, if you're running this project yourself). It has no connection to the live production database, and a pull request editing it would never show up on the live site.
+**If you're looking to add or fix a route, don't edit `data/osm-routes.json`.** That file is a one-time snapshot from OpenStreetMap, editing it and opening a PR wouldn't reach the live database unless someone deliberately re-ran `npm run seed` against production, which would also blow away any real crowdsourced approvals made since the last seed. It's meant as a historical import record, not an ongoing editing surface.
 
 The one real path for route data, for developers and non-developers alike, is the same: **`POST /api/v1/contribute`** on the live API (https://njia-mbadala.onrender.com/api/v1/contribute), or the "Add a route" form on the [live site](https://njia-mbadala-web.vercel.app). See the [API reference](#post-apiv1contribute) above for the request format.
 
@@ -181,17 +191,19 @@ If you want to script bulk submissions (e.g. you've collected a spreadsheet of k
 ```
 Hub
  - id
- - name        (unique)
- - aliases[]   (for resolving name variants, e.g. "Mwenge Kimara" -> "Mwenge")
+ - name        (unique, case-insensitive lookups)
+ - aliases[]   (for resolving name variants, e.g. "Mwenge Kimara" -> "Mwenge", not wired up yet)
 
 RouteLeg
  - fromId -> Hub
  - toId   -> Hub
  - fare
  - line
- - status  (approved | pending | rejected)
- - contributorName (optional)
- - contributorNote (optional)
+ - via              (optional, which road this daladala variant takes, e.g. "Shekilango Rd")
+ - status           (approved | pending | rejected)
+ - source           (osm | user)
+ - contributorName  (optional)
+ - contributorNote  (optional)
  - createdAt
 ```
 
@@ -205,8 +217,10 @@ Only `RouteLeg` rows with `status = "approved"` are used when computing routes.
 - [x] `POST /contribute` for crowdsourced route submission
 - [x] Rate limiting and basic spam protection on write endpoints
 - [x] Moderation workflow: submissions land as `pending` and are reviewed manually (via Prisma Studio or the Neon table editor) before going live
-- [ ] Real route data: the live dataset is still mostly seed/sample data, being replaced with verified routes over time
-- [ ] Hub alias resolution (the `aliases` column exists but isn't used in lookups yet)
+- [x] Real route data: 294 routes imported from OpenStreetMap with LATRA-derived fares, replacing all dummy/sample data
+- [x] `via` field for representing multiple daladala variants between the same two points (e.g. "via Shekilango" vs "via Ali Hassan Mwinyi")
+- [x] Case-insensitive hub name matching
+- [ ] Hub alias resolution for genuine spelling/naming variants (the `aliases` column exists but isn't used in lookups yet)
 - [ ] Dedicated admin UI for reviewing submissions (Prisma Studio/Neon works for now)
 - [ ] Contributor authentication
 - [ ] Notifications when a new submission comes in (currently requires manually checking)

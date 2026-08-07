@@ -26,16 +26,31 @@ app.get("/", (req, res) => {
   });
 });
 
-// Turn "  bunju " or "BUNJU" into "Bunju" so casual input still matches our hub names.
-// This is a stand-in for real alias resolution (e.g. "Mwenge Kimara" -> "Mwenge"),
-// which needs the hub aliases column put to use -- fine for now with one name per hub.
-function normalizeHubName(name) {
+// Real hub names are mixed-case, multi-word, sometimes with slashes or parentheses
+// (e.g. "Gongo la Mboto", "Kinyantira (Shule)"), so lookups are case-insensitive
+// against the stored name rather than trying to force a canonical casing on input.
+async function resolveHub(name) {
   const trimmed = name.trim();
-  return trimmed.charAt(0).toUpperCase() + trimmed.slice(1).toLowerCase();
+  if (!trimmed) return null;
+  return prisma.hub.findFirst({ where: { name: { equals: trimmed, mode: "insensitive" } } });
+}
+
+function titleCase(str) {
+  return str
+    .split(" ")
+    .map((w) => (w.length ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : w))
+    .join(" ");
+}
+
+async function findOrCreateHub(name) {
+  const trimmed = name.trim();
+  const existing = await resolveHub(trimmed);
+  if (existing) return existing;
+  return prisma.hub.create({ data: { name: titleCase(trimmed) } });
 }
 
 // Loads all approved legs from the DB and shapes them the way routing.js expects:
-// a flat array of { from, to, fare, line } using hub *names*, not ids.
+// a flat array of { from, to, fare, line, via } using hub *names*, not ids.
 async function loadApprovedLegs() {
   const legs = await prisma.routeLeg.findMany({
     where: { status: "approved" },
@@ -47,15 +62,8 @@ async function loadApprovedLegs() {
     to: leg.to.name,
     fare: leg.fare,
     line: leg.line,
+    via: leg.via,
   }));
-}
-
-async function findOrCreateHub(name) {
-  return prisma.hub.upsert({
-    where: { name },
-    update: {},
-    create: { name },
-  });
 }
 
 app.get("/api/v1/hubs", async (req, res) => {
@@ -72,12 +80,9 @@ app.get("/api/v1/optimize", async (req, res) => {
     });
   }
 
-  const normalizedOrigin = normalizeHubName(origin);
-  const normalizedDestination = normalizeHubName(destination);
-
   const [originHub, destinationHub] = await Promise.all([
-    prisma.hub.findUnique({ where: { name: normalizedOrigin } }),
-    prisma.hub.findUnique({ where: { name: normalizedDestination } }),
+    resolveHub(origin),
+    resolveHub(destination),
   ]);
 
   if (!originHub) {
@@ -93,18 +98,18 @@ app.get("/api/v1/optimize", async (req, res) => {
   }
 
   const legs = await loadApprovedLegs();
-  const options = findRoutes(legs, normalizedOrigin, normalizedDestination);
+  const options = findRoutes(legs, originHub.name, destinationHub.name);
 
   res.json({
     data: options.map((option) => ({
       hops: option.hops,
       totalFare: option.totalFare,
-      path: option.legs.map((l) => l.from).concat(normalizedDestination),
-      legs: option.legs.map((l) => ({ from: l.from, to: l.to, fare: l.fare, line: l.line })),
+      path: option.legs.map((l) => l.from).concat(destinationHub.name),
+      legs: option.legs.map((l) => ({ from: l.from, to: l.to, fare: l.fare, line: l.line, via: l.via || null })),
     })),
     meta: {
-      origin: normalizedOrigin,
-      destination: normalizedDestination,
+      origin: originHub.name,
+      destination: destinationHub.name,
       count: options.length,
     },
   });
@@ -123,7 +128,7 @@ app.post("/api/v1/contribute", contributeLimiter, async (req, res) => {
     return res.status(201).json({ data: { status: "pending" } });
   }
 
-  const { origin, destination, fare, line, contributorName, contributorNote } = body;
+  const { origin, destination, fare, line, via, contributorName, contributorNote } = body;
 
   if (typeof origin !== "string" || !origin.trim() || typeof destination !== "string" || !destination.trim()) {
     return res.status(400).json({
@@ -131,10 +136,7 @@ app.post("/api/v1/contribute", contributeLimiter, async (req, res) => {
     });
   }
 
-  const normalizedOrigin = normalizeHubName(origin);
-  const normalizedDestination = normalizeHubName(destination);
-
-  if (normalizedOrigin === normalizedDestination) {
+  if (origin.trim().toLowerCase() === destination.trim().toLowerCase()) {
     return res.status(400).json({
       error: { code: "SAME_HUB", message: "Origin and destination must be different places." },
     });
@@ -159,9 +161,15 @@ app.post("/api/v1/contribute", contributeLimiter, async (req, res) => {
     });
   }
 
+  if (via !== undefined && (typeof via !== "string" || via.length > 100)) {
+    return res.status(400).json({
+      error: { code: "INVALID_VIA", message: "Via must be a string under 100 characters." },
+    });
+  }
+
   const [fromHub, toHub] = await Promise.all([
-    findOrCreateHub(normalizedOrigin),
-    findOrCreateHub(normalizedDestination),
+    findOrCreateHub(origin),
+    findOrCreateHub(destination),
   ]);
 
   const submission = await prisma.routeLeg.create({
@@ -169,8 +177,10 @@ app.post("/api/v1/contribute", contributeLimiter, async (req, res) => {
       fromId: fromHub.id,
       toId: toHub.id,
       fare: numericFare,
-      line: typeof line === "string" && line.trim() ? line.trim() : `${normalizedOrigin} - ${normalizedDestination}`,
+      line: typeof line === "string" && line.trim() ? line.trim() : `${fromHub.name} - ${toHub.name}`,
+      via: typeof via === "string" && via.trim() ? via.trim() : null,
       status: "pending",
+      source: "user",
       contributorName: contributorName?.trim() || null,
       contributorNote: contributorNote?.trim() || null,
     },
@@ -180,8 +190,8 @@ app.post("/api/v1/contribute", contributeLimiter, async (req, res) => {
     data: {
       id: submission.id,
       status: submission.status,
-      origin: normalizedOrigin,
-      destination: normalizedDestination,
+      origin: fromHub.name,
+      destination: toHub.name,
       fare: submission.fare,
     },
     meta: {

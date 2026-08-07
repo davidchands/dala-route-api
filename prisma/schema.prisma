@@ -27,7 +27,9 @@ model RouteLeg {
   toId             Int
   fare             Int
   line             String
+  via              String?
   status           String   @default("approved") // approved | pending | rejected
+  source           String   @default("user") // user | osm
   contributorName  String?
   contributorNote  String?
   createdAt        DateTime @default(now())
