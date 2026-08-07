@@ -65,28 +65,59 @@ async function main() {
     hubIdByName.set(name, hub.id);
   }
 
+  const legsToInsert = osmRoutes
+    .filter((r) => r.fare != null)
+    .map((r) => {
+      const fromCanonical = canonicalByRaw.get(cleanPlaceName(r.from));
+      const toCanonical = canonicalByRaw.get(cleanPlaceName(r.to));
+      return {
+        from: fromCanonical,
+        to: toCanonical,
+        fare: r.fare,
+        line: r.name || `${fromCanonical} - ${toCanonical}`,
+        via: r.via || null,
+      };
+    });
+
+  // A daladala drives both directions of its route for the same fare, but OSM
+  // mappers often only recorded one direction. Add the missing return leg for
+  // any route whose reverse direction wasn't separately mapped, so a search
+  // doesn't silently fail just because only the outbound trip was surveyed.
+  const existingPairs = new Set(legsToInsert.map((l) => `${l.from}|${l.to}`));
+  const mirroredLegs = [];
+  for (const leg of legsToInsert) {
+    const reverseKey = `${leg.to}|${leg.from}`;
+    if (!existingPairs.has(reverseKey)) {
+      mirroredLegs.push({
+        from: leg.to,
+        to: leg.from,
+        fare: leg.fare,
+        line: `${leg.to} - ${leg.from}`,
+        via: leg.via,
+      });
+      existingPairs.add(reverseKey);
+    }
+  }
+
+  const allLegs = legsToInsert.concat(mirroredLegs);
+
   // Only clear previously seeded/approved data, never touch real pending contributions.
   const { count: removed } = await prisma.routeLeg.deleteMany({ where: { status: "approved" } });
 
   const { count: inserted } = await prisma.routeLeg.createMany({
-    data: osmRoutes
-      .filter((r) => r.fare != null)
-      .map((r) => {
-        const fromCanonical = canonicalByRaw.get(cleanPlaceName(r.from));
-        const toCanonical = canonicalByRaw.get(cleanPlaceName(r.to));
-        return {
-          fromId: hubIdByName.get(fromCanonical),
-          toId: hubIdByName.get(toCanonical),
-          fare: r.fare,
-          line: r.name || `${fromCanonical} - ${toCanonical}`,
-          via: r.via || null,
-          status: "approved",
-          source: "osm",
-        };
-      }),
+    data: allLegs.map((l) => ({
+      fromId: hubIdByName.get(l.from),
+      toId: hubIdByName.get(l.to),
+      fare: l.fare,
+      line: l.line,
+      via: l.via,
+      status: "approved",
+      source: "osm",
+    })),
   });
 
   console.log(`Removed ${removed} old approved legs.`);
+  console.log(`Added ${mirroredLegs.length} missing return-direction legs.`);
   console.log(`Seeded ${canonicalNames.size} hubs (from ${rawNames.size} raw names) and ${inserted} real route legs from OpenStreetMap.`);
 }
 
