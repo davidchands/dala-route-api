@@ -50,6 +50,58 @@ async function findOrCreateHub(name) {
   return prisma.hub.create({ data: { name: titleCase(trimmed) } });
 }
 
+function haversineKm(lat1, lng1, lat2, lng2) {
+  const R = 6371;
+  const dLat = ((lat2 - lat1) * Math.PI) / 180;
+  const dLng = ((lng2 - lng1) * Math.PI) / 180;
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos((lat1 * Math.PI) / 180) * Math.cos((lat2 * Math.PI) / 180) * Math.sin(dLng / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+// A multi-hop path enumerated purely from "do these legs chain together" can be
+// geographically nonsensical, e.g. Bunju -> Makumbusho -> Mbagala -> Kawe, which
+// detours far south when both endpoints are on the north coast, before finally
+// heading back north to the real destination.
+//
+// A simple "total path length vs. straight-line distance" ratio doesn't cleanly
+// catch this: Dar's daladala network is hub-and-spoke, not point-to-point, so
+// even a legitimate two-hop transfer through a real central hub routinely
+// measures 1.8-2.7x the straight-line distance, uncomfortably close to genuinely
+// nonsensical detours.
+//
+// What actually distinguishes a real detour is direction, not distance: a
+// legitimate transfer stop is meaningfully closer to the destination than the
+// origin was. A bad one takes you right back out to nearly as far from the
+// destination as when you started, before finally turning around. So instead,
+// this rejects a path if any intermediate stop is not at least modestly closer
+// to the destination than the origin itself was. Direct (1-hop) routes are never
+// filtered, and any path involving a hub without known coordinates is left
+// alone, since there's nothing to judge it against.
+const MIN_PROGRESS_FACTOR = 0.9;
+
+function filterSaneOptions(options, coordsByName) {
+  return options.filter((option) => {
+    if (option.hops <= 1) return true;
+
+    const path = option.legs.map((l) => l.from).concat(option.legs[option.legs.length - 1].to);
+    const coordsList = path.map((name) => coordsByName.get(name));
+    if (coordsList.some((c) => !c)) return true;
+
+    const origin = coordsList[0];
+    const destination = coordsList[coordsList.length - 1];
+    const originDistanceToDest = haversineKm(origin.lat, origin.lng, destination.lat, destination.lng);
+    if (originDistanceToDest < 0.1) return true;
+
+    const intermediateStops = coordsList.slice(1, -1);
+    return intermediateStops.every((stop) => {
+      const distanceToDest = haversineKm(stop.lat, stop.lng, destination.lat, destination.lng);
+      return distanceToDest < originDistanceToDest * MIN_PROGRESS_FACTOR;
+    });
+  });
+}
+
 // Loads all approved legs from the DB and shapes them the way routing.js expects:
 // a flat array of { from, to, fare, line, via } using hub *names*, not ids.
 async function loadApprovedLegs() {
@@ -98,8 +150,19 @@ app.get("/api/v1/optimize", async (req, res) => {
     });
   }
 
-  const legs = await loadApprovedLegs();
-  const allOptions = findRoutes(legs, originHub.name, destinationHub.name);
+  const [legs, hubCoords] = await Promise.all([
+    loadApprovedLegs(),
+    prisma.hub.findMany({ select: { name: true, lat: true, lng: true } }),
+  ]);
+  const coordsByName = new Map(
+    hubCoords.map((h) => [h.name, h.lat != null && h.lng != null ? { lat: h.lat, lng: h.lng } : null])
+  );
+
+  const rawOptions = findRoutes(legs, originHub.name, destinationHub.name);
+  const saneOptions = filterSaneOptions(rawOptions, coordsByName);
+  // Never regress to zero results just because filtering removed everything;
+  // fall back to the unfiltered list if the sane subset is empty.
+  const allOptions = saneOptions.length > 0 ? saneOptions : rawOptions;
   const options = allOptions.slice(0, MAX_RESULTS);
 
   res.json({

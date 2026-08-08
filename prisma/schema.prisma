@@ -16,6 +16,8 @@ model Hub {
   id      Int      @id @default(autoincrement())
   name    String   @unique
   aliases String[] @default([])
+  lat     Float?
+  lng     Float?
 
   legsFrom RouteLeg[] @relation("LegFrom")
   legsTo   RouteLeg[] @relation("LegTo")
