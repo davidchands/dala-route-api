@@ -102,21 +102,76 @@ function filterSaneOptions(options, coordsByName) {
   });
 }
 
-// Loads all approved legs from the DB and shapes them the way routing.js expects:
-// a flat array of { from, to, fare, line, via } using hub *names*, not ids.
+// LATRA's official distance-based daladala tariff (April 2026 notice).
+const LATRA_BANDS = [
+  { maxKm: 10, fare: 700 },
+  { maxKm: 15, fare: 800 },
+  { maxKm: 20, fare: 900 },
+  { maxKm: 25, fare: 1000 },
+  { maxKm: 30, fare: 1200 },
+  { maxKm: 35, fare: 1400 },
+  { maxKm: 40, fare: 1500 },
+];
+
+function fareForDistanceKm(km) {
+  const band = LATRA_BANDS.find((b) => km <= b.maxKm);
+  return band ? band.fare : LATRA_BANDS[LATRA_BANDS.length - 1].fare;
+}
+
+// Loads all approved legs and shapes them into the flat edge list routing.js
+// expects: { from, to, fare, line, via }.
+//
+// A "line" is a whole daladala route (e.g. Boko -> Mawasiliano), but a
+// passenger's actual journey is usually just a segment of it (e.g. boarding
+// at Boko, alighting at Bondeni partway along). For any line that's been
+// enriched with real intermediate stops (see prisma/derive-line-stops-*.js),
+// this expands it into an edge for every boarding/alighting pair along that
+// line, not just its two endpoints, so a search for a mid-route segment
+// resolves directly on that one line instead of only finding it (or missing
+// it) at the line's full extent.
+//
+// The fare for the line's original full span uses the actual stored fare
+// (verified, not derived). Any partial segment's fare is computed from the
+// real distance between those two stops via the LATRA bands, since there's
+// no independently-reported fare for an arbitrary partial trip.
 async function loadApprovedLegs() {
   const legs = await prisma.routeLeg.findMany({
     where: { status: "approved" },
-    include: { from: true, to: true },
+    include: {
+      from: true,
+      to: true,
+      stops: { include: { hub: true }, orderBy: { sequence: "asc" } },
+    },
   });
 
-  return legs.map((leg) => ({
-    from: leg.from.name,
-    to: leg.to.name,
-    fare: leg.fare,
-    line: leg.line,
-    via: leg.via,
-  }));
+  const edges = [];
+
+  for (const leg of legs) {
+    if (leg.stops.length < 2) {
+      edges.push({ from: leg.from.name, to: leg.to.name, fare: leg.fare, line: leg.line, via: leg.via });
+      continue;
+    }
+
+    const stops = leg.stops;
+    for (let i = 0; i < stops.length; i++) {
+      for (let j = i + 1; j < stops.length; j++) {
+        const isFullSpan = i === 0 && j === stops.length - 1;
+        const fare = isFullSpan
+          ? leg.fare
+          : fareForDistanceKm(stops[j].distanceFromStartKm - stops[i].distanceFromStartKm);
+
+        edges.push({
+          from: stops[i].hub.name,
+          to: stops[j].hub.name,
+          fare,
+          line: leg.line,
+          via: leg.via,
+        });
+      }
+    }
+  }
+
+  return edges;
 }
 
 app.get("/api/v1/hubs", async (req, res) => {
