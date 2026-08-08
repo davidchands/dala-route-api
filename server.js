@@ -7,6 +7,7 @@ const { findRoutes } = require("./routing");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const MAX_RESULTS = 10;
 
 app.use(cors());
 app.use(express.json());
@@ -98,7 +99,8 @@ app.get("/api/v1/optimize", async (req, res) => {
   }
 
   const legs = await loadApprovedLegs();
-  const options = findRoutes(legs, originHub.name, destinationHub.name);
+  const allOptions = findRoutes(legs, originHub.name, destinationHub.name);
+  const options = allOptions.slice(0, MAX_RESULTS);
 
   res.json({
     data: options.map((option) => ({
@@ -111,6 +113,7 @@ app.get("/api/v1/optimize", async (req, res) => {
       origin: originHub.name,
       destination: destinationHub.name,
       count: options.length,
+      totalFound: allOptions.length,
     },
   });
 });
