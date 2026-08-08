@@ -281,11 +281,32 @@ app.post("/api/v1/contribute", contributeLimiter, async (req, res) => {
     });
   }
 
-  const numericFare = Number(fare);
-  if (!isValidFare(numericFare)) {
+  // The line is the bus's real identity (what's on its signboard), which can
+  // genuinely differ from the contributor's own boarding/alighting points,
+  // e.g. someone rode Boko -> Bondeni on what's actually the Bunju -> Mwenge
+  // bus. That distinction is the whole point of this data model, so unlike
+  // fare, it's not something we can reasonably guess on the contributor's
+  // behalf.
+  if (typeof line !== "string" || !line.trim()) {
     return res.status(400).json({
-      error: { code: "INVALID_FARE", message: "Fare must be a whole number between 1 and 200,000 TZS." },
+      error: { code: "MISSING_LINE", message: "Line name is required, e.g. the bus's full route as shown on its signboard." },
     });
+  }
+
+  // Fare is optional: if given, it's a real reported number and trusted as
+  // such. If omitted, we estimate one from straight-line distance between
+  // the two hubs (only possible if both are already geocoded), clearly
+  // marked unconfirmed so it can be told apart from a real rider's number.
+  let numericFare = null;
+  let fareConfirmed = true;
+
+  if (fare !== undefined && fare !== null && fare !== "") {
+    numericFare = Number(fare);
+    if (!isValidFare(numericFare)) {
+      return res.status(400).json({
+        error: { code: "INVALID_FARE", message: "Fare must be a whole number between 1 and 200,000 TZS." },
+      });
+    }
   }
 
   if (contributorName !== undefined && (typeof contributorName !== "string" || contributorName.length > 100)) {
@@ -311,12 +332,27 @@ app.post("/api/v1/contribute", contributeLimiter, async (req, res) => {
     findOrCreateHub(destination),
   ]);
 
+  if (numericFare === null) {
+    if (fromHub.lat == null || toHub.lat == null) {
+      return res.status(400).json({
+        error: {
+          code: "FARE_REQUIRED",
+          message: "Fare is required for a place we don't have coordinates for yet, so it can't be estimated.",
+        },
+      });
+    }
+    const straightLineKm = haversineKm(fromHub.lat, fromHub.lng, toHub.lat, toHub.lng);
+    numericFare = fareForDistanceKm(straightLineKm);
+    fareConfirmed = false;
+  }
+
   const submission = await prisma.routeLeg.create({
     data: {
       fromId: fromHub.id,
       toId: toHub.id,
       fare: numericFare,
-      line: typeof line === "string" && line.trim() ? line.trim() : `${fromHub.name} - ${toHub.name}`,
+      fareConfirmed,
+      line: line.trim(),
       via: typeof via === "string" && via.trim() ? via.trim() : null,
       status: "pending",
       source: "user",
@@ -332,9 +368,12 @@ app.post("/api/v1/contribute", contributeLimiter, async (req, res) => {
       origin: fromHub.name,
       destination: toHub.name,
       fare: submission.fare,
+      fareConfirmed: submission.fareConfirmed,
     },
     meta: {
-      message: "Thanks! Your route has been submitted and will appear once it's reviewed.",
+      message: fareConfirmed
+        ? "Thanks! Your route has been submitted and will appear once it's reviewed."
+        : "Thanks! We estimated a fare from distance since none was given, it'll appear once reviewed.",
     },
   });
 });

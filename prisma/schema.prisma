@@ -36,6 +36,7 @@ model RouteLeg {
   fromId           Int
   toId             Int
   fare             Int
+  fareConfirmed    Boolean  @default(true) // false when fare was auto-estimated, not reported by a rider
   line             String
   via              String?
   status           String   @default("approved") // approved | pending | rejected
