@@ -118,6 +118,23 @@ function fareForDistanceKm(km) {
   return band ? band.fare : LATRA_BANDS[LATRA_BANDS.length - 1].fare;
 }
 
+// Now that lines get expanded into per-segment edges, two genuinely different
+// lines can independently produce a segment that happens to cover the same
+// stops at the same fare (e.g. two lines that both pass through Ununio at a
+// similar point). To a rider these are indistinguishable options, so once a
+// path's stop sequence and total fare have already been seen, later
+// duplicates are dropped rather than shown as separate "options."
+function dedupeOptions(options) {
+  const seen = new Set();
+  return options.filter((option) => {
+    const path = option.legs.map((l) => l.from).concat(option.legs[option.legs.length - 1].to);
+    const key = `${path.join("|")}::${option.totalFare}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 // Loads all approved legs and shapes them into the flat edge list routing.js
 // expects: { from, to, fare, line, via }.
 //
@@ -217,7 +234,8 @@ app.get("/api/v1/optimize", async (req, res) => {
   const saneOptions = filterSaneOptions(rawOptions, coordsByName);
   // Never regress to zero results just because filtering removed everything;
   // fall back to the unfiltered list if the sane subset is empty.
-  const allOptions = saneOptions.length > 0 ? saneOptions : rawOptions;
+  const nonEmptyOptions = saneOptions.length > 0 ? saneOptions : rawOptions;
+  const allOptions = dedupeOptions(nonEmptyOptions);
   const options = allOptions.slice(0, MAX_RESULTS);
 
   res.json({
