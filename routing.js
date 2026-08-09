@@ -5,32 +5,56 @@
 
 const MAX_HOPS = 3;
 
+// A safety valve against combinatorial blowup. On a dense graph (many edges
+// per node, e.g. after expanding lines into every boarding/alighting pair),
+// the number of simple paths up to MAX_HOPS can explode well past anything
+// worth computing. Once this many edges have been examined, remaining
+// branches at the current and deeper hop counts are abandoned.
+//
+// Search proceeds hop-by-hop (all 1-hop paths, then all 2-hop, then 3-hop)
+// rather than depth-first, specifically so this budget can only ever cut off
+// *longer, more exotic* routes, never a direct connection: hop 1 is always
+// small (bounded by the origin's own outgoing edges) and always finishes
+// before the budget is a factor.
+const MAX_EXPLORE_STEPS = 20000;
+
 function findRoutes(routes, origin, destination, maxHops = MAX_HOPS) {
-  const results = [];
-
-  function explore(currentHub, path, visited) {
-    if (path.length > maxHops) return;
-
-    if (currentHub === destination && path.length > 0) {
-      results.push(path.slice());
-      return;
-    }
-
-    const legsFromHere = routes.filter((r) => r.from === currentHub);
-
-    for (const leg of legsFromHere) {
-      if (visited.has(leg.to)) continue; // avoid loops within a single path
-      path.push(leg);
-      visited.add(leg.to);
-
-      explore(leg.to, path, visited);
-
-      path.pop();
-      visited.delete(leg.to);
-    }
+  const edgesByFrom = new Map();
+  for (const leg of routes) {
+    if (!edgesByFrom.has(leg.from)) edgesByFrom.set(leg.from, []);
+    edgesByFrom.get(leg.from).push(leg);
   }
 
-  explore(origin, [], new Set([origin]));
+  const results = [];
+  let steps = 0;
+  let frontier = [{ path: [], visited: new Set([origin]), current: origin }];
+
+  for (let hop = 1; hop <= maxHops && frontier.length > 0 && steps < MAX_EXPLORE_STEPS; hop++) {
+    const nextFrontier = [];
+
+    outer: for (const state of frontier) {
+      const legsFromHere = edgesByFrom.get(state.current) || [];
+
+      for (const leg of legsFromHere) {
+        if (steps >= MAX_EXPLORE_STEPS) break outer;
+        steps++;
+
+        if (state.visited.has(leg.to)) continue; // avoid loops within a single path
+
+        const newPath = state.path.concat(leg);
+
+        if (leg.to === destination) {
+          results.push(newPath);
+        } else {
+          const newVisited = new Set(state.visited);
+          newVisited.add(leg.to);
+          nextFrontier.push({ path: newPath, visited: newVisited, current: leg.to });
+        }
+      }
+    }
+
+    frontier = nextFrontier;
+  }
 
   return results.map((legs) => ({
     legs,
