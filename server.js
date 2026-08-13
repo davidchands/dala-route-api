@@ -135,6 +135,34 @@ function dedupeOptions(options) {
   });
 }
 
+// Loading every approved line, its from/to hubs, and its ordered stops (each
+// with its own hub) is a deep, expensive join, profiling showed it taking
+// 5+ seconds on the free-tier database, versus ~2ms for the actual route
+// computation over the resulting edges. Route data doesn't change second to
+// second, moderation is a manual, occasional action, so there's no reason to
+// pay that cost on every search. Both this and the hub-coordinates lookup
+// used by the detour filter are cached in memory for a few minutes, real
+// searches are often spaced further apart than a very short TTL would cover,
+// and a newly-approved route showing up a couple of minutes late is a much
+// better tradeoff than most searches paying a 5+ second penalty.
+const EDGE_CACHE_TTL_MS = 3 * 60 * 1000;
+let edgeCache = { edges: null, expiresAt: 0 };
+let hubCoordsCache = { coordsByName: null, expiresAt: 0 };
+
+async function loadHubCoords() {
+  if (hubCoordsCache.coordsByName && Date.now() < hubCoordsCache.expiresAt) {
+    return hubCoordsCache.coordsByName;
+  }
+
+  const hubs = await prisma.hub.findMany({ select: { name: true, lat: true, lng: true } });
+  const coordsByName = new Map(
+    hubs.map((h) => [h.name, h.lat != null && h.lng != null ? { lat: h.lat, lng: h.lng } : null])
+  );
+
+  hubCoordsCache = { coordsByName, expiresAt: Date.now() + EDGE_CACHE_TTL_MS };
+  return coordsByName;
+}
+
 // Loads all approved legs and shapes them into the flat edge list routing.js
 // expects: { from, to, fare, line, via }.
 //
@@ -152,6 +180,10 @@ function dedupeOptions(options) {
 // real distance between those two stops via the LATRA bands, since there's
 // no independently-reported fare for an arbitrary partial trip.
 async function loadApprovedLegs() {
+  if (edgeCache.edges && Date.now() < edgeCache.expiresAt) {
+    return edgeCache.edges;
+  }
+
   const legs = await prisma.routeLeg.findMany({
     where: { status: "approved" },
     include: {
@@ -188,6 +220,7 @@ async function loadApprovedLegs() {
     }
   }
 
+  edgeCache = { edges, expiresAt: Date.now() + EDGE_CACHE_TTL_MS };
   return edges;
 }
 
@@ -222,13 +255,10 @@ app.get("/api/v1/optimize", async (req, res) => {
     });
   }
 
-  const [legs, hubCoords] = await Promise.all([
+  const [legs, coordsByName] = await Promise.all([
     loadApprovedLegs(),
-    prisma.hub.findMany({ select: { name: true, lat: true, lng: true } }),
+    loadHubCoords(),
   ]);
-  const coordsByName = new Map(
-    hubCoords.map((h) => [h.name, h.lat != null && h.lng != null ? { lat: h.lat, lng: h.lng } : null])
-  );
 
   const rawOptions = findRoutes(legs, originHub.name, destinationHub.name);
   const saneOptions = filterSaneOptions(rawOptions, coordsByName);
