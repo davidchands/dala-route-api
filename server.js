@@ -81,6 +81,16 @@ function haversineKm(lat1, lng1, lat2, lng2) {
 // alone, since there's nothing to judge it against.
 const MIN_PROGRESS_FACTOR = 0.9;
 
+// A second, sharper check: an intermediate stop can be closer to the
+// destination than the origin was (passing the progress check above) while
+// still being a genuine overshoot, e.g. Boko -> Mwenge -> Kawe, where Mwenge
+// (18.3km from Boko) is farther from Boko than Kawe itself is (15.1km direct),
+// meaning you travel past Kawe's vicinity just to reach the transfer point,
+// then backtrack. This rejects a path if reaching any intermediate stop alone
+// already costs as much ground distance as the entire direct trip would.
+// A small allowance (15%) accounts for real roads not being straight lines.
+const MAX_OVERSHOOT_FACTOR = 1.15;
+
 function filterSaneOptions(options, coordsByName) {
   return options.filter((option) => {
     if (option.hops <= 1) return true;
@@ -97,7 +107,10 @@ function filterSaneOptions(options, coordsByName) {
     const intermediateStops = coordsList.slice(1, -1);
     return intermediateStops.every((stop) => {
       const distanceToDest = haversineKm(stop.lat, stop.lng, destination.lat, destination.lng);
-      return distanceToDest < originDistanceToDest * MIN_PROGRESS_FACTOR;
+      const distanceFromOrigin = haversineKm(origin.lat, origin.lng, stop.lat, stop.lng);
+      const madeProgress = distanceToDest < originDistanceToDest * MIN_PROGRESS_FACTOR;
+      const noOvershoot = distanceFromOrigin <= originDistanceToDest * MAX_OVERSHOOT_FACTOR;
+      return madeProgress && noOvershoot;
     });
   });
 }
