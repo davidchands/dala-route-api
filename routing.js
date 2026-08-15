@@ -60,7 +60,12 @@ function findRoutes(routes, origin, destination, maxHops = MAX_HOPS) {
     legs,
     hops: legs.length,
     totalFare: legs.reduce((sum, leg) => sum + leg.fare, 0),
-  })).sort((a, b) => a.totalFare - b.totalFare);
+    // Legs that board/alight partway through a longer line have a fare
+    // estimated from distance bands rather than a directly reported one;
+    // prefer options built from dedicated point-to-point lines when the
+    // total fare ties.
+    midLineHops: legs.filter((leg) => leg.isFullSpan === false).length,
+  })).sort((a, b) => a.totalFare - b.totalFare || a.midLineHops - b.midLineHops);
 }
 
 module.exports = { findRoutes };

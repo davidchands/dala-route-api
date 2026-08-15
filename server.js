@@ -210,7 +210,7 @@ async function loadApprovedLegs() {
 
   for (const leg of legs) {
     if (leg.stops.length < 2) {
-      edges.push({ from: leg.from.name, to: leg.to.name, fare: leg.fare, line: leg.line, via: leg.via });
+      edges.push({ from: leg.from.name, to: leg.to.name, fare: leg.fare, line: leg.line, via: leg.via, isFullSpan: true });
       continue;
     }
 
@@ -228,6 +228,7 @@ async function loadApprovedLegs() {
           fare,
           line: leg.line,
           via: leg.via,
+          isFullSpan,
         });
       }
     }
