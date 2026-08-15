@@ -7,7 +7,7 @@ const { findRoutes } = require("./routing");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const MAX_RESULTS = 10;
+const MAX_RESULTS = 5;
 
 app.use(cors());
 app.use(express.json());
