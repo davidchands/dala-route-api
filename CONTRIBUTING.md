@@ -10,7 +10,7 @@ This is the main way most people will want to help, and it does **not** require 
 
 You can hit it two ways:
 
-1. **The easy way**: use the "Add a route" tab on the live site (https://njia-mbadala-web.vercel.app). It's just a form, fill in the origin, destination, and fare.
+1. **The easy way**: use the "Add a route" tab on the live site (https://njia-mbadala-web.vercel.app). It's just a form, fill in the line name, where you got on and off, and the fare if you know it.
 2. **The direct way**: send the request yourself, e.g. with curl:
 
 ```bash
@@ -27,13 +27,13 @@ curl -X POST https://njia-mbadala.onrender.com/api/v1/contribute \
 Either way, here's what happens next:
 
 1. Your submission is saved with `status: "pending"`. It is **not** visible in search results yet.
-2. The maintainer manually reviews it (checking the fare and hub names are accurate) and either approves it, at which point it becomes live immediately, or rejects it, if it's spam or wrong.
+2. The maintainer manually reviews it (checking the fare and hub names are accurate) and either approves it, at which point it shows up in search within a few minutes, or rejects it, if it's spam or wrong.
 
 There's no bulk-import endpoint yet. If you have a large batch of verified routes to submit, script a loop of calls to `/contribute`, respecting the rate limit (10 requests per hour per IP address).
 
-### What will NOT work: editing `data/routes.js`
+### What will NOT work: editing `data/osm-routes.json`
 
-You'll notice a `data/routes.js` file in this repo full of route data. **Editing this file and opening a pull request does nothing to the live site.** That file is only read once, by `prisma/seed.js`, to fill a brand-new empty database with placeholder data (useful if you're running this project locally for development). It has zero connection to the real production database once that initial seed has run. A PR against this file would sit there having no effect on what anyone actually sees when they use the app, so please don't submit real route data this way, it'll be missed and won't do what you expect.
+You'll notice a `data/osm-routes.json` file in this repo full of route data. **Editing this file and opening a pull request does nothing to the live site.** It's a one-time snapshot of OpenStreetMap routes that is only read by `prisma/seed.js` when someone runs `npm run seed`, for example to fill a new database for local development. A PR against this file would have no effect on what anyone actually sees when they use the app, so please don't submit route data this way.
 
 ## Contributing code
 
