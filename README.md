@@ -42,11 +42,11 @@ Get back every option, cheapest first:
       ]
     }
   ],
-  "meta": { "origin": "Bunju", "destination": "Mawasiliano", "count": 2 }
+  "meta": { "origin": "Bunju", "destination": "Mawasiliano", "count": 2, "totalFound": 2 }
 }
 ```
 
-The API deliberately does **not** pick a single "best" route for you. It hands back the full list of options (direct and multi-leg, up to 3 transfers) and lets the person choose based on fare vs. convenience.
+The API deliberately does **not** pick a single "best" route for you. It hands back up to 5 of the cheapest options (direct or with transfers, up to 3 legs) and lets the person choose based on fare vs. convenience.
 
 ## Why this exists
 
@@ -82,7 +82,7 @@ prisma/seed.js           imports data/osm-routes.json as approved routes (see wa
 prisma/client.js         shared Prisma client instance (driver-adapter based)
 routing.js                the core path-finding and fare-summing logic
 server.js                  Express app exposing the HTTP API
-test.js                    a small script that runs routing.js directly against sample queries
+test.js                    tests for routing.js (run with `npm test`, no database needed)
 ```
 
 ### Where the data comes from
@@ -139,13 +139,13 @@ Returns every known hub name, useful for populating a search UI.
 
 ### `GET /api/v1/optimize?origin=<hub>&destination=<hub>`
 
-Returns every route option between two hubs, sorted by total fare (cheapest first).
+Returns up to 5 route options between two hubs, sorted by total fare (cheapest first). `meta.count` is the number returned and `meta.totalFound` is how many were found before that limit.
 
 | Response | Meaning |
 |---|---|
 | `200` with `data: [...]` | One or more routes found |
 | `200` with `data: []` | Both hubs are valid, but no route connects them |
-| `400` | Missing `origin` or `destination` |
+| `400` | Missing, blank or repeated `origin` or `destination` |
 | `404` | `origin` or `destination` isn't a recognized hub |
 
 ### `POST /api/v1/contribute`
@@ -166,12 +166,16 @@ Request body:
 }
 ```
 
-Only `origin`, `destination`, and `fare` are required. `fare` must be a whole number between 1 and 200,000 TZS. Hub name lookups are case-insensitive, "bunju" and "Bunju" resolve to the same hub.
+Only `origin`, `destination`, and `line` are required. `line` is the bus's full route as shown on its signboard, which can differ from where you got on and off.
+
+`fare` is optional, and must be a whole number between 1 and 200,000 TZS if given. If you leave it out, the API estimates it from the straight-line distance between the two hubs and returns `fareConfirmed: false`. That only works when both hubs already have coordinates; otherwise the request is rejected with `FARE_REQUIRED`.
+
+Hub name lookups are case-insensitive, "bunju" and "Bunju" resolve to the same hub.
 
 | Response | Meaning |
 |---|---|
 | `201` | Submission accepted, pending review |
-| `400` | Missing/invalid fields, or origin equals destination |
+| `400` | Missing/invalid fields, origin equals destination, or no fare given and none can be estimated |
 | `429` | Rate limited (10 submissions per hour per IP) |
 
 Approving or rejecting a submission is currently manual: open [Prisma Studio](https://www.prisma.io/docs/orm/tools/prisma-studio) (`npx prisma studio`), find the `RouteLeg` row, and change its `status` to `"approved"` or `"rejected"`.
