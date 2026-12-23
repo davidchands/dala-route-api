@@ -246,7 +246,8 @@ app.get("/api/v1/hubs", async (req, res) => {
 app.get("/api/v1/optimize", async (req, res) => {
   const { origin, destination } = req.query;
 
-  if (!origin || !destination) {
+  // A repeated query parameter (?origin=a&origin=b) arrives as an array, not a string.
+  if (typeof origin !== "string" || !origin.trim() || typeof destination !== "string" || !destination.trim()) {
     return res.status(400).json({
       error: { code: "MISSING_PARAMS", message: "Both origin and destination are required." },
     });
