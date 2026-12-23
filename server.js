@@ -426,6 +426,35 @@ app.post("/api/v1/contribute", contributeLimiter, async (req, res) => {
   });
 });
 
+app.use((req, res) => {
+  res.status(404).json({
+    error: { code: "NOT_FOUND", message: `No such endpoint: ${req.method} ${req.path}` },
+  });
+});
+
+// Express's default error page is HTML, which API clients can't parse, and it
+// can include a stack trace. Express recognizes this as an error handler by
+// its four arguments, so `next` has to stay in the signature.
+app.use((err, req, res, next) => {
+  if (res.headersSent) return next(err);
+
+  if (err.type === "entity.parse.failed") {
+    return res.status(400).json({
+      error: { code: "INVALID_JSON", message: "The request body is not valid JSON." },
+    });
+  }
+
+  // Other client errors raised by middleware, e.g. a request body that's too large.
+  if (err.status >= 400 && err.status < 500) {
+    return res.status(err.status).json({ error: { code: "BAD_REQUEST", message: err.message } });
+  }
+
+  console.error(err);
+  res.status(500).json({
+    error: { code: "INTERNAL_ERROR", message: "Something went wrong. Please try again later." },
+  });
+});
+
 app.listen(PORT, () => {
   console.log(`Dala Route API running at http://localhost:${PORT}`);
 });
