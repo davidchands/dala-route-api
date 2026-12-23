@@ -371,13 +371,11 @@ app.post("/api/v1/contribute", contributeLimiter, async (req, res) => {
     });
   }
 
-  const [fromHub, toHub] = await Promise.all([
-    findOrCreateHub(origin),
-    findOrCreateHub(destination),
-  ]);
-
+  // Look the hubs up without creating them yet: a submission rejected below
+  // must not leave brand-new, unreviewed hubs behind in the public hub list.
   if (numericFare === null) {
-    if (fromHub.lat == null || toHub.lat == null) {
+    const [knownFrom, knownTo] = await Promise.all([resolveHub(origin), resolveHub(destination)]);
+    if (knownFrom?.lat == null || knownTo?.lat == null) {
       return res.status(400).json({
         error: {
           code: "FARE_REQUIRED",
@@ -385,10 +383,15 @@ app.post("/api/v1/contribute", contributeLimiter, async (req, res) => {
         },
       });
     }
-    const straightLineKm = haversineKm(fromHub.lat, fromHub.lng, toHub.lat, toHub.lng);
+    const straightLineKm = haversineKm(knownFrom.lat, knownFrom.lng, knownTo.lat, knownTo.lng);
     numericFare = fareForDistanceKm(straightLineKm);
     fareConfirmed = false;
   }
+
+  const [fromHub, toHub] = await Promise.all([
+    findOrCreateHub(origin),
+    findOrCreateHub(destination),
+  ]);
 
   const submission = await prisma.routeLeg.create({
     data: {
