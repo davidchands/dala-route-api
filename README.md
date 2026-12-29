@@ -166,7 +166,7 @@ Request body:
 }
 ```
 
-Only `origin`, `destination`, and `line` are required. `line` is the bus's full route as shown on its signboard, which can differ from where you got on and off.
+Only `origin`, `destination`, and `line` are required. `line` is the bus's full route as shown on its signboard, which can differ from where you got on and off. Each of the three can be up to 100 characters.
 
 `fare` is optional, and must be a whole number between 1 and 200,000 TZS if given. If you leave it out, the API estimates it from the straight-line distance between the two hubs and returns `fareConfirmed: false`. That only works when both hubs already have coordinates; otherwise the request is rejected with `FARE_REQUIRED`.
 
@@ -175,7 +175,7 @@ Hub name lookups are case-insensitive and ignore extra spaces, "bunju" and "Bunj
 | Response | Meaning |
 |---|---|
 | `201` | Submission accepted, pending review |
-| `400` | Missing/invalid fields, origin equals destination, or no fare given and none can be estimated |
+| `400` | Missing, invalid or too long fields, origin equals destination, or no fare given and none can be estimated |
 | `429` | Rate limited (10 submissions per hour per IP) |
 
 Approving or rejecting a submission is currently manual: open [Prisma Studio](https://www.prisma.io/docs/orm/tools/prisma-studio) (`npx prisma studio`), find the `RouteLeg` row, and change its `status` to `"approved"` or `"rejected"`.

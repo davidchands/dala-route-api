@@ -8,6 +8,7 @@ const { findRoutes } = require("./routing");
 const app = express();
 const PORT = process.env.PORT || 3000;
 const MAX_RESULTS = 5;
+const MAX_NAME_LENGTH = 100;
 
 app.use(cors());
 app.use(express.json());
@@ -340,6 +341,15 @@ app.post("/api/v1/contribute", contributeLimiter, async (req, res) => {
   if (typeof line !== "string" || !line.trim()) {
     return res.status(400).json({
       error: { code: "MISSING_LINE", message: "Line name is required, e.g. the bus's full route as shown on its signboard." },
+    });
+  }
+
+  // Real names are far shorter than this (the longest line in the OpenStreetMap
+  // data is 56 characters). New places go straight into the public hub list, so
+  // an oversized one would reach every user's search suggestions.
+  if ([origin, destination, line].some((name) => name.trim().length > MAX_NAME_LENGTH)) {
+    return res.status(400).json({
+      error: { code: "NAME_TOO_LONG", message: `Origin, destination and line must each be ${MAX_NAME_LENGTH} characters or fewer.` },
     });
   }
 
