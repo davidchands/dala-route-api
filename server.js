@@ -30,10 +30,16 @@ app.get("/", (req, res) => {
 // Real hub names are mixed-case, multi-word, sometimes with slashes or parentheses
 // (e.g. "Gongo la Mboto", "Kinyantira (Shule)"), so lookups are case-insensitive
 // against the stored name rather than trying to force a canonical casing on input.
+// Extra spaces are ignored for the same reason: "Gongo  la Mboto", with an
+// accidental double space, is still Gongo la Mboto and not a new hub.
+function normalizeName(name) {
+  return name.trim().replace(/\s+/g, " ");
+}
+
 async function resolveHub(name) {
-  const trimmed = name.trim();
-  if (!trimmed) return null;
-  return prisma.hub.findFirst({ where: { name: { equals: trimmed, mode: "insensitive" } } });
+  const normalized = normalizeName(name);
+  if (!normalized) return null;
+  return prisma.hub.findFirst({ where: { name: { equals: normalized, mode: "insensitive" } } });
 }
 
 function titleCase(str) {
@@ -44,10 +50,9 @@ function titleCase(str) {
 }
 
 async function findOrCreateHub(name) {
-  const trimmed = name.trim();
-  const existing = await resolveHub(trimmed);
+  const existing = await resolveHub(name);
   if (existing) return existing;
-  return prisma.hub.create({ data: { name: titleCase(trimmed) } });
+  return prisma.hub.create({ data: { name: titleCase(normalizeName(name)) } });
 }
 
 function haversineKm(lat1, lng1, lat2, lng2) {
@@ -320,7 +325,7 @@ app.post("/api/v1/contribute", contributeLimiter, async (req, res) => {
     });
   }
 
-  if (origin.trim().toLowerCase() === destination.trim().toLowerCase()) {
+  if (normalizeName(origin).toLowerCase() === normalizeName(destination).toLowerCase()) {
     return res.status(400).json({
       error: { code: "SAME_HUB", message: "Origin and destination must be different places." },
     });

@@ -170,7 +170,7 @@ Only `origin`, `destination`, and `line` are required. `line` is the bus's full 
 
 `fare` is optional, and must be a whole number between 1 and 200,000 TZS if given. If you leave it out, the API estimates it from the straight-line distance between the two hubs and returns `fareConfirmed: false`. That only works when both hubs already have coordinates; otherwise the request is rejected with `FARE_REQUIRED`.
 
-Hub name lookups are case-insensitive, "bunju" and "Bunju" resolve to the same hub.
+Hub name lookups are case-insensitive and ignore extra spaces, "bunju" and "Bunju" resolve to the same hub.
 
 | Response | Meaning |
 |---|---|
