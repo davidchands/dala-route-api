@@ -354,19 +354,21 @@ app.post("/api/v1/contribute", contributeLimiter, async (req, res) => {
     }
   }
 
-  if (contributorName !== undefined && (typeof contributorName !== "string" || contributorName.length > 100)) {
+  // null counts as "not given", the same as leaving an optional field out: this
+  // API itself returns `via: null` for routes without one.
+  if (contributorName != null && (typeof contributorName !== "string" || contributorName.length > 100)) {
     return res.status(400).json({
       error: { code: "INVALID_CONTRIBUTOR_NAME", message: "Contributor name must be a string under 100 characters." },
     });
   }
 
-  if (contributorNote !== undefined && (typeof contributorNote !== "string" || contributorNote.length > 500)) {
+  if (contributorNote != null && (typeof contributorNote !== "string" || contributorNote.length > 500)) {
     return res.status(400).json({
       error: { code: "INVALID_NOTE", message: "Note must be a string under 500 characters." },
     });
   }
 
-  if (via !== undefined && (typeof via !== "string" || via.length > 100)) {
+  if (via != null && (typeof via !== "string" || via.length > 100)) {
     return res.status(400).json({
       error: { code: "INVALID_VIA", message: "Via must be a string under 100 characters." },
     });
