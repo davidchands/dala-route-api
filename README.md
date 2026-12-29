@@ -112,10 +112,11 @@ Create a `.env` file in the project root with your database connection string:
 DATABASE_URL="postgresql://user:password@host/dbname?sslmode=require"
 ```
 
-Run the migration to create the tables, then seed real route data:
+Run the migration to create the tables, generate the Prisma client the code imports (Prisma 7 no longer does this as part of `migrate dev`), then seed real route data:
 
 ```bash
 npx prisma migrate dev
+npx prisma generate
 npm run seed
 ```
 
