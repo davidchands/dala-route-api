@@ -63,9 +63,12 @@ function findRoutes(routes, origin, destination, maxHops = MAX_HOPS) {
     // Legs that board/alight partway through a longer line have a fare
     // estimated from distance bands rather than a directly reported one;
     // prefer options built from dedicated point-to-point lines when the
-    // total fare ties.
+    // total fare and the number of legs tie.
     midLineHops: legs.filter((leg) => leg.isFullSpan === false).length,
-  })).sort((a, b) => a.totalFare - b.totalFare || a.midLineHops - b.midLineHops);
+  })).sort((a, b) =>
+    // At the same price, nobody gains from changing buses, so fewer legs come first.
+    a.totalFare - b.totalFare || a.hops - b.hops || a.midLineHops - b.midLineHops
+  );
 }
 
 module.exports = { findRoutes };

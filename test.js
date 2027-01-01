@@ -70,3 +70,13 @@ test("prefers a dedicated line over a mid-line segment when fares tie", () => {
 
   assert.deepEqual(findRoutes(legs, "A", "B").map((o) => o.legs[0].line), ["A - B", "Longer line"]);
 });
+
+test("prefers fewer changes when fares tie, even on a mid-line segment", () => {
+  const legs = [
+    leg("A", "B", { fare: 700, isFullSpan: true }),
+    leg("B", "C", { fare: 700, isFullSpan: true }),
+    leg("A", "C", { fare: 1400, line: "Longer line", isFullSpan: false }),
+  ];
+
+  assert.deepEqual(findRoutes(legs, "A", "C").map(pathOf), ["A > C", "A > B > C"]);
+});

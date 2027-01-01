@@ -56,7 +56,7 @@ Dar es Salaam's daladala network isn't mapped by Google Maps or any other mainst
 
 - The network is modeled as a directed graph: hubs (bus stops/terminals) are nodes, and each known daladala leg is a directed edge carrying a fare.
 - Given an origin and destination, the engine performs a depth-limited traversal (capped at 3 hops) to enumerate **every** path between the two points, guarding against revisiting a hub within the same path.
-- Fares are summed per path, and all paths are returned sorted cheapest-first.
+- Fares are summed per path, and all paths are returned sorted cheapest-first. When fares tie, the option with fewer changes comes first.
 - This is intentionally *not* a single-shortest-path (Dijkstra/A\*) search. The goal is to surface real alternatives, not to compute one "optimal" answer.
 
 See [`routing.js`](routing.js) for the full implementation. It's a single, dependency-free function that only cares about a flat list of `{ from, to, fare, line, via }` edges, regardless of where that data comes from.
